@@ -1,0 +1,663 @@
+/* ══════════════════════════════════════════════════════════════════
+   STYLEPAGE : Page Collection (Inspiration Joaillerie Haute Couture)
+   Bannière 100% largeur, Grille 4 colonnes, Filtres sans bordures
+   ══════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-top: 0;
+  padding-bottom: clamp(60px, 10vh, 100px);
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 48px);
+}
+
+/* ─── Bannière Collection 100% pleine largeur ─── */
+.banner {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 42vh, 480px);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(24px, 4vh, 40px);
+  background-color: #1a1614;
+}
+
+.bannerImage {
+  object-fit: cover;
+  object-position: center;
+  width: 100%;
+  height: 100%;
+}
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      rgba(10, 10, 10, 0.5) 0%,
+      rgba(10, 10, 10, 0.35) 45%,
+      rgba(10, 10, 10, 0.72) 100%);
+  z-index: 1;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h, 72px) + 24px) clamp(16px, 3.5vw, 48px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.bannerSpacer {
+  width: 100%;
+  height: 20px;
+}
+
+.bannerTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4.4vw, 52px);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin: auto 0;
+  text-align: center;
+  line-height: 1.15;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+}
+
+.bannerDescription {
+  font-family: var(--font-sans);
+  font-size: clamp(11px, 0.82vw, 13px);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.5;
+  text-align: center;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Barre de filtres joaillerie (Horizontale & Dropdowns - SANS BORDURES HAUT/BAS) ─── */
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 8px 0 20px 0;
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  margin-bottom: 24px;
+}
+
+:global([data-theme="dark"]) .filterBar {
+  border: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+}
+
+.filtersGroup {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Boutons Dropdown de filtres */
+.dropdownWrapper {
+  position: relative;
+}
+
+.dropdownBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  background-color: var(--color-surface-alt);
+  border: 1px solid rgba(26, 22, 20, 0.08);
+  cursor: pointer;
+  transition: all 180ms ease;
+  user-select: none;
+}
+
+:global([data-theme="dark"]) .dropdownBtn {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dropdownBtn:hover {
+  background-color: rgba(26, 22, 20, 0.08);
+}
+
+:global([data-theme="dark"]) .dropdownBtn:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.dropdownBtnActive {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+.dropdownBtnActive:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  opacity: 0.9;
+}
+
+.dropdownArrow {
+  font-size: 10px;
+  transition: transform 200ms ease;
+}
+
+.dropdownArrowOpen {
+  transform: rotate(180deg);
+}
+
+/* Menu Dropdown */
+.dropdownMenu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 240px;
+  max-height: 380px;
+  overflow-y: auto;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(26, 22, 20, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  padding: 8px 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+}
+
+:global([data-theme="dark"]) .dropdownMenu {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.dropdownHeader {
+  padding: 10px 18px 4px 18px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.dropdownItem {
+  padding: 9px 18px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background-color 150ms ease;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+.dropdownItem:hover {
+  background-color: var(--color-surface-alt);
+}
+
+.dropdownItemSelected {
+  font-weight: 600;
+  background-color: var(--color-surface-alt);
+}
+
+/* Tri à droite */
+.sortWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.countInfo {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+/* ─── Rangée des filtres actifs (Badges avec bouton ✕) ─── */
+.activeBadgesRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.activeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background-color: var(--color-surface-alt);
+  border: 1px solid rgba(26, 22, 20, 0.1);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.activeBadge:hover {
+  opacity: 0.75;
+}
+
+.activeBadgeRemove {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.clearAllBtn {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 6px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+}
+
+.clearAllBtn:hover {
+  color: var(--color-text);
+}
+
+/* ─── Grille des bijoux (Inspiration Louis Vuitton : 0 gap, collés entre eux) ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border-top: 1px solid rgba(26, 22, 20, 0.08);
+  border-left: 1px solid rgba(26, 22, 20, 0.08);
+  margin-bottom: clamp(40px, 6vh, 80px);
+}
+
+:global([data-theme="dark"]) .grid {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-left-color: rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* ─── Carte bijou Louis Vuitton (Format vertical plus grand, fond atelier neutre) ─── */
+.card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-color: #f6f5f3;
+  border-right: 1px solid rgba(26, 22, 20, 0.08);
+  border-bottom: 1px solid rgba(26, 22, 20, 0.08);
+  border: none;
+  overflow: hidden;
+  transition: background-color 200ms ease;
+}
+
+:global([data-theme="dark"]) .card {
+  background-color: #161413;
+  border-right-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Conteneur photo : aspect ratio 3/4 plus haut et généreux (exactement comme Louis Vuitton) */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background-color: #f6f5f3;
+}
+
+:global([data-theme="dark"]) .imageWrapper {
+  background-color: #161413;
+}
+
+/* Image plein cadre sans distorsion */
+.image {
+  object-fit: cover;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+/* Cœur favoris épuré en haut à droite */
+.wishlistIcon {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  opacity: 0.5;
+  z-index: 3;
+  transition: all 200ms ease;
+  pointer-events: none;
+}
+
+.card:hover .wishlistIcon {
+  opacity: 0.95;
+  transform: scale(1.1);
+}
+
+/* Dégradé ultra-léger et naturel en bas : aucune barre blanche opaque amateur */
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 72%,
+      rgba(246, 245, 243, 0.35) 88%,
+      rgba(246, 245, 243, 0.65) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 250ms ease;
+}
+
+:global([data-theme="dark"]) .cardOverlay {
+  background: linear-gradient(to bottom,
+      transparent 0%,
+      transparent 72%,
+      rgba(22, 20, 19, 0.45) 88%,
+      rgba(22, 20, 19, 0.75) 100%);
+}
+
+/* ─── Infos bijou PAR-DESSUS en bas (Typographie fine, légère et raffinée) ─── */
+.info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: clamp(12px, 1.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  z-index: 2;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.categoryTag {
+  font-family: var(--font-sans);
+  font-size: clamp(9px, 0.7vw, 10.5px);
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  font-weight: 400;
+  line-height: 1.2;
+  opacity: 0.8;
+}
+
+.name {
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 0.88vw, 13.5px);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  margin: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 180ms ease;
+}
+
+.card:hover .name {
+  opacity: 0.75;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 1px;
+}
+
+.price {
+  font-family: var(--font-sans);
+  font-size: clamp(11.5px, 0.85vw, 13px);
+  font-weight: 400;
+  color: var(--color-text);
+  letter-spacing: 0.01em;
+}
+
+.oldPrice {
+  font-family: var(--font-sans);
+  font-size: clamp(10px, 0.75vw, 11.5px);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* ─── État vide (Aucun bijou trouvé) ─── */
+.emptyState {
+  text-align: center;
+  padding: clamp(60px, 10vh, 100px) 20px;
+}
+
+.emptyTitle {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.emptyText {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+.resetBtn {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 3px;
+  border: 1px solid var(--color-text);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 180ms ease;
+}
+
+.resetBtn:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ══════════════════════════════════════
+   ADAPTATION RTL (ARABE)
+══════════════════════════════════════ */
+:global([dir="rtl"]) .page {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .bannerContent {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .filterBar {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .dropdownGroup {
+  margin-right: auto;
+  margin-left: 0;
+}
+
+:global([dir="rtl"]) .dropdownMenu {
+  right: 0;
+  left: auto;
+  text-align: right;
+}
+
+:global([dir="rtl"]) .info {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .priceRow {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+:global([dir="rtl"]) .wishlistIcon {
+  right: auto;
+  left: clamp(12px, 1.4vw, 18px);
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Page Collection
+   Dropdown, filtres, grille, typographie bannière
+   ═══════════════════════════════════════════════════ */
+
+/* Bannière : hauteur réduite sur mobile */
+@media (max-width: 767px) {
+  .banner {
+    height: clamp(240px, 38dvh, 360px);
+  }
+  /* Description bannière : floor 12px (clamp vw trop petit sur mobile) */
+  .bannerDescription {
+    font-size: clamp(12px, 3.2vw, 13px);
+    max-width: 100%;
+    padding: 0 8px;
+  }
+  .bannerTitle {
+    font-size: clamp(26px, 7vw, 44px);
+  }
+}
+
+@media (max-width: 480px) {
+  .banner {
+    height: clamp(220px, 34dvh, 300px);
+  }
+  .bannerContent {
+    padding: calc(var(--nav-h, 64px) + 16px) 16px 16px;
+  }
+}
+
+/* Barre de filtres mobile */
+@media (max-width: 600px) {
+  .filterBar {
+    gap: 8px;
+    padding: 4px 0 16px 0;
+    margin-bottom: 16px;
+  }
+
+  .filtersGroup {
+    gap: 8px;
+  }
+
+  .dropdownBtn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Touch target pour les boutons dropdown */
+@media (pointer: coarse) {
+  .dropdownBtn {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+  .dropdownItem {
+    padding: 13px 18px;
+    min-height: 44px;
+  }
+}
+
+/* Dropdown : empêcher le débordement sur 320px */
+@media (max-width: 480px) {
+  .dropdownMenu {
+    min-width: min(240px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Infos bijou sur la carte : floor font-size pour petits écrans */
+@media (max-width: 480px) {
+  .categoryTag {
+    font-size: 9px;
+  }
+  .name {
+    font-size: 11.5px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.3;
+  }
+  .price {
+    font-size: 11.5px;
+  }
+}
+
+/* Page min-height avec dvh */
+@media (max-width: 767px) {
+  .page {
+    min-height: 100dvh;
+  }
+}

@@ -1,0 +1,536 @@
+/* ═══════════════════════════════════════════════════════════
+   STYLEPAGE : Sur-Mesure Page — Page Complète
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Shared: container ─── */
+.sectionContainer {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+/* ─── Shared: section labels & titles ─── */
+.sectionLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 14px;
+}
+
+.sectionTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3vw, 40px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0 0 clamp(32px, 4vh, 52px);
+  line-height: 1.2;
+}
+
+.bodyText {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.72;
+  color: var(--color-text-muted);
+  margin: 0 0 16px;
+  letter-spacing: -0.01em;
+}
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.hero {
+  padding: clamp(80px, 12vh, 140px) 0 clamp(60px, 8vh, 100px);
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.heroInner {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.heroLabel {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 20px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: var(--color-text);
+  margin: 0 0 24px;
+}
+
+.heroSubtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  letter-spacing: -0.01em;
+  max-width: 580px;
+  margin: 0 0 36px;
+}
+
+.heroCtas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ─── CTA Buttons ─── */
+.ctaPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1.5px solid var(--color-text);
+  transition: background 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.ctaPrimary:hover {
+  background: transparent;
+  color: var(--color-text);
+}
+
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border-radius: 3px;
+  border: 1.5px solid var(--color-text);
+  transition: background 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.ctaSecondary:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ══════════════════════════════════════
+   PROCESSUS — 5 ÉTAPES
+══════════════════════════════════════ */
+.process {
+  padding: clamp(72px, 10vh, 120px) 0;
+  background-color: var(--color-surface-alt, #f8f7f5);
+}
+
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+
+@media (max-width: 1024px) {
+  .stepsGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.stepCard {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: clamp(20px, 2.5vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stepNum {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  line-height: 1;
+  opacity: 0.35;
+}
+
+.stepTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.stepDesc {
+  font-family: var(--font-sans);
+  font-size: clamp(12.5px, 0.95vw, 13.5px);
+  line-height: 1.65;
+  color: var(--color-text-muted);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ══════════════════════════════════════
+   ATELIER
+══════════════════════════════════════ */
+.atelier {
+  padding: clamp(72px, 10vh, 120px) 0;
+  background-color: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+
+.atelierGrid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .atelierGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Guarantees list */
+.guarantees {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.guaranteeItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}
+
+.guaranteeDot {
+  color: var(--color-text-muted);
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+/* Note box */
+.atelierNote {
+  position: sticky;
+  top: 100px;
+}
+
+.noteBox {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  padding: 28px 24px;
+  background: var(--color-surface-alt, #f8f7f5);
+}
+
+.noteTitle {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0 0 10px;
+}
+
+.noteText {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  margin: 0 0 12px;
+}
+
+.noteLink {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  letter-spacing: -0.01em;
+}
+
+.noteLink:hover {
+  opacity: 0.65;
+}
+
+.noteDivider {
+  height: 1px;
+  background: var(--color-border);
+  margin: 20px 0;
+}
+
+/* ══════════════════════════════════════
+   FAQ
+══════════════════════════════════════ */
+.faq {
+  padding: clamp(72px, 10vh, 120px) 0;
+  background-color: var(--color-surface-alt, #f8f7f5);
+  border-top: 1px solid var(--color-border);
+}
+
+.faqList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--color-border);
+  max-width: 760px;
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+  text-align: left;
+}
+
+.faqIcon {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--color-text-muted);
+  transition: transform 240ms ease;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.faqIconOpen {
+  transform: rotate(45deg);
+}
+
+.faqAnswer {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 300ms ease, padding 300ms ease;
+}
+
+.faqAnswerOpen {
+  max-height: 300px;
+  padding-bottom: 20px;
+}
+
+.faqAnswerText {
+  font-family: var(--font-sans);
+  font-size: clamp(13px, 1vw, 14px);
+  line-height: 1.72;
+  color: var(--color-text-muted);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ══════════════════════════════════════
+   CTA FINAL
+══════════════════════════════════════ */
+.ctaSection {
+  padding: clamp(72px, 10vh, 120px) 0;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.ctaSection .sectionLabel {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--color-bg);
+  margin: 0 0 16px;
+  line-height: 1.15;
+}
+
+.ctaSubtitle {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.65);
+  margin: 0 0 36px;
+  letter-spacing: -0.01em;
+}
+
+.ctaButtons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ctaSection .ctaPrimary {
+  background: var(--color-bg);
+  color: var(--color-text);
+  border-color: var(--color-bg);
+}
+
+.ctaSection .ctaPrimary:hover {
+  background: transparent;
+  color: var(--color-bg);
+  border-color: var(--color-bg);
+}
+
+.ctaSection .ctaSecondary {
+  background: transparent;
+  color: var(--color-bg);
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.ctaSection .ctaSecondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--color-bg);
+}
+
+/* ══════════════════════════════════════
+   ADAPTATION RTL (ARABE)
+══════════════════════════════════════ */
+:global([dir="rtl"]) .page {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .heroInner {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .heroSubtitle {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .stepCard {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .atelierText {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .guaranteeItem {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .noteBox {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .faqQuestion {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .ctaSection {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .heroSubtitle,
+:global([dir="rtl"]) .stepDesc,
+:global([dir="rtl"]) .bodyText,
+:global([dir="rtl"]) .noteText,
+:global([dir="rtl"]) .faqAnswerText,
+:global([dir="rtl"]) .ctaSubtitle {
+  letter-spacing: normal;
+  word-spacing: 0.04em;
+  line-height: 1.85;
+}
+
+:global([dir="rtl"]) .heroTitle,
+:global([dir="rtl"]) .sectionTitle,
+:global([dir="rtl"]) .stepTitle,
+:global([dir="rtl"]) .noteTitle,
+:global([dir="rtl"]) .ctaTitle,
+:global([dir="rtl"]) .faqQuestion {
+  letter-spacing: normal;
+  word-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Sur Mesure Page
+   Steps grid, CTA, layout vertical
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+  /* Steps grid : 2 colonnes sur mobile au lieu de 1 — plus visuellement riche */
+  .stepsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .stepCard {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+/* Touch targets pour le CTA sur mesure */
+@media (pointer: coarse) {
+  /* Boutons/liens CTA sur la page sur mesure */
+  a[href*="whatsapp"],
+  a[href*="instagram"] {
+    min-height: 52px;
+  }
+}
+
+@media (max-width: 767px) {
+  .atelier {
+    padding: clamp(48px, 8dvh, 80px) 0;
+  }
+}

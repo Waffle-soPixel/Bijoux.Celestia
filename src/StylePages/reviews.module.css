@@ -1,0 +1,162 @@
+/* ═══════════════════════════════════════════════════
+   STYLEPAGE : Section 6 – Avis Clients (Wireframe Figma)
+   "Ils portent CELESTIA" · Retours réels WhatsApp/Instagram
+   ═══════════════════════════════════════════════════ */
+
+.section {
+  width: 100%;
+  padding: clamp(60px, 8vh, 110px) 0 clamp(80px, 12vh, 140px) 0;
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+}
+
+/* ─── En-tête de section ─── */
+.header {
+  margin-bottom: clamp(32px, 4.5vh, 48px);
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 8px 0;
+  line-height: 1.15;
+}
+
+.ratingMeta {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+:global([data-theme="dark"]) .ratingMeta {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ─── Grille 3 colonnes fidèle au wireframe ─── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2vw, 28px);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* ─── Carte Avis épurée ─── */
+.card {
+  border: 1px solid rgba(26, 22, 20, 0.12);
+  border-radius: 4px;
+  background-color: var(--color-surface);
+  padding: clamp(24px, 2.6vw, 36px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+:global([data-theme="dark"]) .card {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.card:hover {
+  border-color: var(--color-text);
+  transform: translateY(-2px);
+}
+
+.stars {
+  font-size: 13px;
+  letter-spacing: 2.5px;
+  color: var(--color-text);
+  margin-bottom: 16px;
+  user-select: none;
+}
+
+.quote {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: var(--color-text);
+  margin: 0 0 24px 0;
+  flex-grow: 1;
+}
+
+/* ─── Métadonnées client en bas de carte ─── */
+.authorMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid rgba(26, 22, 20, 0.06);
+  padding-top: 14px;
+}
+
+:global([data-theme="dark"]) .authorMeta {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.authorName {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-text);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.verifiedBadge {
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+:global([data-theme="dark"]) .verifiedBadge {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.reviewDate {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .reviewDate {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ─── Bilingue FR / AR via CSS pur (SEO 100%, 0 mismatch) ─── */
+.contentFr {
+  display: block;
+}
+
+.contentAr {
+  display: none;
+}
+
+:global([dir="rtl"]) .contentFr {
+  display: none;
+}
+
+:global([dir="rtl"]) .contentAr {
+  display: block;
+  text-align: right;
+}
+

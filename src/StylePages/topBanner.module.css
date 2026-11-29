@@ -1,0 +1,27 @@
+/* ═══════════════════════════════════════════════════
+   STYLEPAGE : TopBanner
+   Barre d'annonce tout en haut (livraison 58 wilayas)
+   ═══════════════════════════════════════════════════ */
+
+.banner {
+  width: 100%;
+  height: var(--top-banner-h);
+  background-color: var(--color-inverse-bg);
+  color: var(--color-inverse-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 16px;
+  font-size: var(--text-2xs);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-bottom: none;
+  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.text {
+  display: inline-block;
+}

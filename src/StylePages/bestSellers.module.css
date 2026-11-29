@@ -1,0 +1,428 @@
+/* ═══════════════════════════════════════════════════
+   STYLEPAGE : Section 3 – Collections & Best-Sellers
+   Fidèle aux wireframes Figma : Grille Atelier & Carousel
+   ═══════════════════════════════════════════════════ */
+
+.section {
+  width: 100%;
+  padding: clamp(60px, 8vh, 110px) 0 clamp(80px, 12vh, 140px) 0;
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+}
+
+/* ─── BLOC 1 : Grille des Collections (Aurum Reference) ─── */
+.collectionsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 22px;
+  margin-bottom: 18px;
+}
+
+.collectionsTitle {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin: 0;
+}
+
+.exploreAllLink {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: opacity 200ms ease;
+}
+
+.exploreAllLink:hover {
+  opacity: 0.6;
+}
+
+.collectionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 1.8vw, 24px);
+  margin-bottom: clamp(72px, 10vh, 130px);
+}
+
+@media (max-width: 768px) {
+  .collectionsGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.collectionCard {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border-radius: 20px;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+  text-decoration: none;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+.collectionCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px -14px rgba(0, 0, 0, 0.1);
+}
+
+.collectionImage {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.collectionCard:hover .collectionImage {
+  transform: scale(1.035);
+}
+
+/* Titre au centre en bas avec inversion automatique (mix-blend-mode: difference) */
+.collectionTitleOverlay {
+  position: absolute;
+  bottom: clamp(22px, 3.5vh, 34px);
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 1.9vw, 26px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 2;
+  user-select: none;
+  transition: transform 0.3s ease;
+}
+
+.collectionCard:hover .collectionTitleOverlay {
+  transform: translateY(-2px);
+}
+
+/* ─── BLOC 2 : Best-Sellers — Grille 4 cartes (Wireframe Figma) ─── */
+
+/* En-tête de section : titre éditorial grand format */
+.bestsellersSection {
+  margin-top: clamp(72px, 10vh, 130px);
+}
+
+.bestsellersHeadTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(24px, 2.5vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin: 0 0 clamp(28px, 3.5vw, 40px) 0;
+  line-height: 1.2;
+}
+
+/* Grille 4 cartes côte à côte */
+.bestsellersGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 1.8vw, 22px);
+}
+
+@media (max-width: 1024px) {
+  .bestsellersGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 540px) {
+  /* 2 colonnes sur mobile : meilleure UX pour bijoux que 1 colonne pleine largeur */
+  .bestsellersGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+}
+
+/* ─── Carte Best-Seller ─── */
+.bsCard {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-decoration: none;
+  background: transparent;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsCard:hover {
+  transform: translateY(-3px);
+}
+
+/* Image portrait (ratio 3/4) */
+.bsImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: var(--color-surface-alt);
+}
+
+.bsImage {
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bsCard:hover .bsImage {
+  transform: scale(1.04);
+}
+
+/* Badge "Promo" ou "Nouveau" — haut gauche */
+.bsPromoBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 4;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  background: #b91c1c;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+/* Bouton Favori cœur — haut droit */
+.bsFavoriteBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: transform 150ms ease, background 150ms ease;
+}
+
+.bsFavoriteBtn:hover {
+  transform: scale(1.13);
+  background: #fff;
+}
+
+.bsFavoriteActive {
+  color: #e0245e;
+}
+
+/* Bloc info sous l'image */
+.bsInfo {
+  padding: 14px 2px 6px 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bsName {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bsMaterial {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.bsPriceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.bsPrice {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.bsOldPrice {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+/* Bouton "Voir le bijou" — outline pleine largeur */
+.bsBtn {
+  width: 100%;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-text);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-align: center;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.bsBtn:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ─── CTA bas de section : "Voir tous les bijoux" ─── */
+.bottomCta {
+  text-align: center;
+  margin-top: clamp(40px, 5.5vh, 64px);
+}
+
+.bottomCtaBtn {
+  display: inline-block;
+  padding: 13px 40px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.bottomCtaBtn:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Bouton Favoris (Cœur en haut à droite) — legacy alias conservé */
+.favoriteBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.favoriteActive {
+  color: #e0245e;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Section Best-Sellers & Collections
+   ═══════════════════════════════════════════════════ */
+
+/* Collections : 2 colonnes sur tablette, 1 col sur très petit */
+@media (max-width: 768px) {
+  .collectionsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .collectionsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Touch target pour le bouton favori */
+@media (pointer: coarse) {
+  .bsFavoriteBtn,
+  .favoriteBtn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Bouton CTA "Voir le bijou" : hauteur confortable sur mobile */
+@media (max-width: 767px) {
+  .bsBtn {
+    padding: 12px 16px;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+
+  .bottomCtaBtn {
+    padding: 14px 36px;
+    min-height: 48px;
+  }
+
+  /* Info texte : ne pas couper le nom du bijou sur 2 col mobile */
+  .bsName {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    font-size: 12px;
+  }
+
+  .bsMaterial {
+    font-size: 11px;
+  }
+
+  .bsPrice {
+    font-size: 13px;
+  }
+
+  /* Titre section best-sellers : un peu plus petit sur mobile */
+  .bestsellersHeadTitle {
+    font-size: clamp(20px, 5vw, 30px);
+  }
+
+  /* Titre overlay collection card : lisible sur mobile */
+  .collectionTitleOverlay {
+    font-size: clamp(18px, 4.5vw, 24px);
+  }
+}
+
+/* Réduction padding section sur petits écrans */
+@media (max-width: 480px) {
+  .section {
+    padding: clamp(44px, 7dvh, 80px) 0 clamp(60px, 10dvh, 100px) 0;
+  }
+}

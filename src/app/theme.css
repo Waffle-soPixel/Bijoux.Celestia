@@ -1,0 +1,126 @@
+/* ═══════════════════════════════════════════════════
+   DESIGN TOKENS — CELESTIA BIJOUX
+   Palette : Crème / Noir / Mauve / Pêche
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* ─── Brand colors (fixes, jamais remplacées) ─── */
+  --brand-creme: #FFFFFF;
+  --brand-noir: #000000;
+  --brand-mauve: #A88AC8;
+  --brand-peche: #E0B396;
+
+  /* ─── Light Mode (Blanc Papier d'Art / Noir Profond) ─── */
+  /* Standard Haute Joaillerie (Cartier / Louis Vuitton / Van Cleef) */
+  --color-bg: #FFFFFF;
+  --color-bg-alt: #F8F8F7;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5F5F4;
+  --color-border: rgba(26, 22, 20, 0.08);
+  --color-border-sub: rgba(26, 22, 20, 0.04);
+
+  --color-text: #111111;
+  --color-text-sub: #4A3F38;
+  --color-text-muted: #8C7B70;
+
+  /* Accents Précieux (Mauve Céleste & Pêche Crépuscule) */
+  --color-mauve: #A88AC8;
+  --color-mauve-soft: rgba(168, 138, 200, 0.12);
+  --color-peche: #E0B396;
+  --color-peche-soft: rgba(224, 179, 150, 0.14);
+
+  /* Inversion (pour TopBanner dark & Footer) */
+  --color-inverse-bg: #000000;
+  --color-inverse-text: #FFFFFF;
+
+  /* ─── Typography ─── */
+  /* Priorité absolue aux polices préchargées Next.js définies sur <html> */
+  --font-serif: var(--font-serif, 'DM Serif Display', Georgia, serif);
+  --font-sans: var(--font-sans, 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  --font-logo: var(--font-logo, 'Signatie', cursive);
+
+  /* ─── Scale ─── */
+  --text-2xs: 11px;
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-md: 17px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 30px;
+  --text-3xl: 38px;
+  --text-4xl: 50px;
+  --text-hero: 68px;
+
+  /* ─── Layout ─── */
+  --top-banner-h: 36px;
+  --nav-h: 76px;
+  --max-w: 1240px;
+  --page-px: clamp(16px, 4vw, 64px);
+
+  /* ─── Spacing ─── */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+
+  /* ─── Radius & Shadow ─── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  --shadow-xs: 0 1px 4px rgba(26, 22, 20, 0.06);
+  --shadow-sm: 0 2px 12px rgba(26, 22, 20, 0.08);
+  --shadow-md: 0 6px 28px rgba(26, 22, 20, 0.10);
+  --shadow-lg: 0 12px 48px rgba(26, 22, 20, 0.14);
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration: 220ms;
+}
+
+/* ─── Dark Mode ─── */
+[data-theme="dark"] {
+  --color-bg: #0D0B0A;
+  --color-bg-alt: #141110;
+  --color-surface: #1A1715;
+  --color-surface-alt: #221E1C;
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-sub: rgba(255, 255, 255, 0.05);
+
+  --color-text: #FFFFFF;
+  --color-text-sub: #D4CDC5;
+  --color-text-muted: #8E837A;
+
+  --color-mauve: #B89FD4;
+  --color-mauve-soft: rgba(184, 159, 212, 0.14);
+  --color-peche: #E8C0A7;
+  --color-peche-soft: rgba(232, 192, 167, 0.14);
+
+  --color-inverse-bg: #FFFFFF;
+  --color-inverse-text: #1A1614;
+
+  --shadow-xs: 0 1px 4px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Responsive scale mobile ─── */
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 64px;
+    --text-hero: 44px;
+    --text-4xl: 34px;
+    --text-3xl: 26px;
+    --text-2xl: 22px;
+  }
+}

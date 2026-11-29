@@ -1,0 +1,651 @@
+/* ══════════════════════════════════════════════════════════════════
+   STYLEPAGE : Livraison & Paiement (58 Wilayas & Partenaire Anderson)
+   Palette luxe épurée, tableau interactif et réassurance main à la main
+   ══════════════════════════════════════════════════════════════════ */
+
+.pageContainer {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-bottom: 100px;
+}
+
+/* ─── Hero Éditorial ─── */
+.heroSection {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: clamp(40px, 6vw, 70px) 24px clamp(32px, 4vw, 48px) 24px;
+  text-align: left;
+}
+
+.categoryTag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #767676;
+  margin-bottom: 16px;
+}
+
+:global([data-theme="dark"]) .categoryTag {
+  color: #a89f91;
+}
+
+.editorialTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 5.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  color: #111111;
+  margin: 0 0 20px 0;
+  max-width: 900px;
+}
+
+:global([data-theme="dark"]) .editorialTitle {
+  color: #ffffff;
+}
+
+.editorialLead {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.35vw, 17px);
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  color: #4a3f38;
+  max-width: 780px;
+  margin: 0 0 28px 0;
+}
+
+:global([data-theme="dark"]) .editorialLead {
+  color: #c4bbb4;
+}
+
+/* Badges de Réassurance (Pills) */
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pillBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #111111;
+  background-color: transparent;
+}
+
+:global([data-theme="dark"]) .pillBadge {
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* ─── Conteneur Central ─── */
+.mainWrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 72px);
+}
+
+/* ─── 3 Cartes de Réassurance ─── */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cardItem {
+  padding: 26px 24px;
+  border-radius: 4px;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+:global([data-theme="dark"]) .cardItem {
+  background-color: #161413;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.cardIconCircle {
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  background-color: rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+:global([data-theme="dark"]) .cardIconCircle {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.cardTitle {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #111111;
+  margin: 0;
+  font-weight: 500;
+}
+
+:global([data-theme="dark"]) .cardTitle {
+  color: #ffffff;
+}
+
+.cardText {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #666666;
+  line-height: 1.55;
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .cardText {
+  color: #a89f91;
+}
+
+/* ─── Section Tableau & Recherche Wilayas ─── */
+.tableSection {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  padding-bottom: 18px;
+}
+
+:global([data-theme="dark"]) .sectionHeaderRow {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.sectionHeading {
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.5vw, 30px);
+  color: #111111;
+  margin: 0 0 6px 0;
+}
+
+:global([data-theme="dark"]) .sectionHeading {
+  color: #ffffff;
+}
+
+.sectionSub {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #767676;
+  margin: 0;
+}
+
+/* Barre de recherche instantanée */
+.searchFilterWrapper {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #767676;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 38px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  color: #111111;
+  outline: none;
+  transition: border-color 160ms ease;
+  box-sizing: border-box;
+}
+
+:global([data-theme="dark"]) .searchInput {
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+.searchInput:focus {
+  border-color: #000000;
+}
+
+:global([data-theme="dark"]) .searchInput:focus {
+  border-color: #ffffff;
+}
+
+.clearBtn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #767676;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Raccourcis Wilayas populaires */
+.quickWilayasRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quickLabel {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #767676;
+}
+
+.quickBtn {
+  padding: 4px 12px;
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: transparent;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #111111;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+:global([data-theme="dark"]) .quickBtn {
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.quickBtn:hover {
+  background-color: #111111;
+  color: #ffffff;
+  border-color: #111111;
+}
+
+:global([data-theme="dark"]) .quickBtn:hover {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+
+/* ─── Tableau Haute Précision ─── */
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+}
+
+:global([data-theme="dark"]) .tableContainer {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.wilayaTable {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-family: var(--font-sans);
+  font-size: 13px;
+}
+
+.wilayaTable th {
+  background-color: #faf9f7;
+  padding: 14px 20px;
+  font-weight: 600;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #767676;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+
+:global([data-theme="dark"]) .wilayaTable th {
+  background-color: #191715;
+  color: #a89f91;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+
+.wilayaTable td {
+  padding: 13px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  color: #333333;
+  white-space: nowrap;
+}
+
+:global([data-theme="dark"]) .wilayaTable td {
+  border-bottom-color: rgba(255, 255, 255, 0.04);
+  color: #c4bbb4;
+}
+
+.wilayaTable tr:last-child td {
+  border-bottom: none;
+}
+
+.wilayaTable tr:hover td {
+  background-color: rgba(0, 0, 0, 0.02);
+}
+
+:global([data-theme="dark"]) .wilayaTable tr:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.wilayaNameCell {
+  font-weight: 600;
+  color: #111111 !important;
+}
+
+:global([data-theme="dark"]) .wilayaNameCell {
+  color: #ffffff !important;
+}
+
+.priceTag {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: #111111;
+}
+
+:global([data-theme="dark"]) .priceTag {
+  color: #ffffff;
+}
+
+.notAvailable {
+  color: #a89f91;
+  font-style: italic;
+  font-size: 12px;
+}
+
+/* ─── Encadré Déroulé de Livraison ─── */
+.processBox {
+  padding: clamp(24px, 3.5vw, 36px);
+  border-radius: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+:global([data-theme="dark"]) .processBox {
+  background-color: #161413;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.processTitle {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  color: #111111;
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .processTitle {
+  color: #ffffff;
+}
+
+.processSteps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.stepBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stepNum {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: #a89f91;
+}
+
+.stepHeading {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #111111;
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .stepHeading {
+  color: #ffffff;
+}
+
+.stepDesc {
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #666666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+:global([data-theme="dark"]) .stepDesc {
+  color: #a89f91;
+}
+
+/* ─── Encadré Final : Call to Action ─── */
+.bottomCtaBox {
+  margin-top: 10px;
+  padding: clamp(32px, 4vw, 48px);
+  border-radius: 4px;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+:global([data-theme="dark"]) .bottomCtaBox {
+  background-color: #181513;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(24px, 2.8vw, 36px);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #ffffff;
+}
+
+.ctaLead {
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 1.1vw, 15px);
+  color: #c4bbb4;
+  max-width: 580px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: #111111;
+  padding: 12px 26px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.btnPrimary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 12px 24px;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: border-color 160ms ease, opacity 160ms ease;
+}
+
+.btnSecondary:hover {
+  border-color: #ffffff;
+  opacity: 0.9;
+}
+
+/* ══════════════════════════════════════
+   ADAPTATION RTL (ARABE)
+══════════════════════════════════════ */
+:global([dir="rtl"]) .pageContainer {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .heroSection {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .sectionHeaderRow {
+  flex-direction: row-reverse;
+}
+
+:global([dir="rtl"]) .searchFilterWrapper {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .wilayaTable th,
+:global([dir="rtl"]) .wilayaTable td {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .cardItem {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .cardIconCircle {
+  margin-right: 0;
+}
+
+:global([dir="rtl"]) .stepBlock {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .editorialLead,
+:global([dir="rtl"]) .sectionSub,
+:global([dir="rtl"]) .cardText,
+:global([dir="rtl"]) .stepDesc {
+  letter-spacing: normal;
+  word-spacing: 0.04em;
+  line-height: 1.85;
+}
+
+:global([dir="rtl"]) .editorialTitle,
+:global([dir="rtl"]) .sectionHeading,
+:global([dir="rtl"]) .cardTitle,
+:global([dir="rtl"]) .processTitle,
+:global([dir="rtl"]) .stepHeading {
+  letter-spacing: normal;
+  word-spacing: 0.03em;
+  line-height: 1.35;
+}
+
+
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Livraison
+   Tableau des wilayas : scroll horizontal obligatoire
+   ═══════════════════════════════════════════════════ */
+
+@media (max-width: 767px) {
+  .pageContainer {
+    min-height: 100dvh;
+    padding-bottom: 60px;
+  }
+
+  /* Tableau des wilayas : conteneur scrollable sur mobile */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-collapse: collapse;
+  }
+
+  /* Réduire padding des cellules sur mobile */
+  td,
+  th {
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .editorialTitle {
+    font-size: clamp(28px, 7vw, 48px);
+  }
+
+  .editorialLead {
+    font-size: clamp(13px, 3.5vw, 16px);
+  }
+
+  .heroSection {
+    padding: clamp(32px, 5dvh, 56px) 16px clamp(24px, 4dvh, 40px) 16px;
+  }
+}

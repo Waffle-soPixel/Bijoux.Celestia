@@ -1,0 +1,849 @@
+/* ══════════════════════════════════════════════════════════════════
+   STYLEPAGE : Fiche Produit Joaillerie Minimaliste Haute Couture
+   Palette : Blanc Papier / Noir Profond (#000000 / #111111)
+   ══════════════════════════════════════════════════════════════════ */
+
+.page {
+  width: 100%;
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-top: clamp(80px, 12vh, 120px);
+  padding-bottom: clamp(60px, 10vh, 100px);
+}
+
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3.5vw, 48px);
+}
+
+/* ─── Fil d'ariane discret ─── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #767676;
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+.breadcrumb a {
+  color: #111111;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+:global([data-theme="dark"]) .breadcrumb a {
+  color: #ffffff;
+}
+
+.breadcrumb a:hover {
+  opacity: 0.6;
+}
+
+.breadcrumbSep {
+  color: #999999;
+}
+
+.breadcrumbCurrent {
+  color: #767676;
+}
+
+/* ─── Grille Principale (Galerie Gauche + Infos Droite) ─── */
+.mainGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 420px);
+  gap: clamp(32px, 5vw, 84px);
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* ─── COLONNE GAUCHE : GALERIE PHOTOS ─── */
+.gallerySection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mainImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background-color: #f6f5f3;
+  overflow: hidden;
+  user-select: none;
+}
+
+:global([data-theme="dark"]) .mainImageWrapper {
+  background-color: #161413;
+}
+
+.mainImage {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Flèches Précédent / Suivant épurées */
+.galleryNavBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  color: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 180ms ease;
+  backdrop-filter: blur(4px);
+  opacity: 0.8;
+}
+
+:global([data-theme="dark"]) .galleryNavBtn {
+  background-color: rgba(22, 20, 19, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.galleryNavBtn:hover {
+  opacity: 1;
+  transform: translateY(-50%) scale(1.05);
+}
+
+.galleryNavPrev {
+  left: 14px;
+}
+
+.galleryNavNext {
+  right: 14px;
+}
+
+.imageCounter {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 4px 8px;
+  background-color: rgba(255, 255, 255, 0.85);
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #000000;
+  border-radius: 2px;
+  z-index: 4;
+}
+
+:global([data-theme="dark"]) .imageCounter {
+  background-color: rgba(22, 20, 19, 0.85);
+  color: #ffffff;
+}
+
+/* Vignettes miniatures */
+.thumbnailsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.thumbnailBtn {
+  position: relative;
+  width: 64px;
+  height: 84px;
+  flex-shrink: 0;
+  background-color: #f6f5f3;
+  border: 1px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  transition: all 180ms ease;
+  opacity: 0.5;
+}
+
+:global([data-theme="dark"]) .thumbnailBtn {
+  background-color: #161413;
+}
+
+.thumbnailBtn:hover {
+  opacity: 0.85;
+}
+
+.thumbnailBtnActive {
+  opacity: 1;
+  border-color: #000000;
+}
+
+:global([data-theme="dark"]) .thumbnailBtnActive {
+  border-color: #ffffff;
+}
+
+.thumbnailImg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── COLONNE DROITE : INFOS MINIMALISTES ─── */
+.infoColumn {
+  display: flex;
+  flex-direction: column;
+  max-width: 420px;
+  width: 100%;
+}
+
+@media (min-width: 961px) {
+  .infoColumn {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.categoryTag {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #767676;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #000000;
+  margin: 0 0 10px 0;
+  line-height: 1.25;
+}
+
+:global([data-theme="dark"]) .title {
+  color: #ffffff;
+}
+
+/* Prix */
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.price {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: -0.01em;
+}
+
+:global([data-theme="dark"]) .price {
+  color: #ffffff;
+}
+
+.oldPrice {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: #8c7b70;
+  text-decoration: line-through;
+}
+
+.promoBadge {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 2px;
+}
+
+:global([data-theme="dark"]) .promoBadge {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Description sobre */
+.description {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: #4a3f38;
+  margin-bottom: 22px;
+}
+
+:global([data-theme="dark"]) .description {
+  color: #a09890;
+}
+
+/* Sélecteur de taille (Pills) */
+.sizeSection {
+  margin-bottom: 20px;
+}
+
+.sizeHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.sizeLabel {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+:global([data-theme="dark"]) .sizeLabel {
+  color: #ffffff;
+}
+
+.guideTailleLink {
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  color: #767676;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 150ms ease;
+}
+
+.guideTailleLink:hover {
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .guideTailleLink:hover {
+  color: #ffffff;
+}
+
+/* Menu déroulant compact pour toutes les tailles */
+.sizeSelectWrapper {
+  position: relative;
+  width: 100%;
+}
+
+.sizeSelect {
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 14px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #000000;
+  background-color: transparent;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  appearance: none;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+:global([data-theme="dark"]) .sizeSelect {
+  color: #ffffff;
+  background-color: #161413;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.sizeSelect:hover,
+.sizeSelect:focus {
+  border-color: #000000;
+  outline: none;
+}
+
+:global([data-theme="dark"]) .sizeSelect:hover,
+:global([data-theme="dark"]) .sizeSelect:focus {
+  border-color: #ffffff;
+}
+
+.sizeSelectArrow {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  font-size: 11px;
+  color: #767676;
+}
+
+.customSizeInput {
+  width: 100%;
+  height: 38px;
+  margin-top: 8px;
+  padding: 0 14px;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  color: #000000;
+  background-color: transparent;
+  border: 1px dashed rgba(0, 0, 0, 0.25);
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+:global([data-theme="dark"]) .customSizeInput {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.customSizeInput:focus {
+  outline: none;
+  border-color: #000000;
+  border-style: solid;
+}
+
+/* Notification de copie discrète */
+.copyNotice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  color: #1e7e34;
+  padding: 4px 8px;
+  background-color: #f0fdf4;
+  border-radius: 2px;
+  animation: fadeIn 200ms ease;
+}
+
+:global([data-theme="dark"]) .copyNotice {
+  background-color: rgba(30, 126, 52, 0.15);
+  color: #5bd476;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ligne Quantité + Actions */
+.actionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.quantityRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quantityControl {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+  background-color: transparent;
+  height: 42px;
+}
+
+:global([data-theme="dark"]) .quantityControl {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.qtyBtn {
+  width: 36px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  color: #000000;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+:global([data-theme="dark"]) .qtyBtn {
+  color: #ffffff;
+}
+
+.qtyBtn:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.qtyValue {
+  min-width: 32px;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: #000000;
+}
+
+:global([data-theme="dark"]) .qtyValue {
+  color: #ffffff;
+}
+
+/* Boutons de Commande Directe */
+.instagramBtn {
+  flex: 1;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #000000;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  border: 1px solid #000000;
+  cursor: pointer;
+  transition: background-color 180ms ease, opacity 180ms ease;
+}
+
+:global([data-theme="dark"]) .instagramBtn {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.instagramBtn:hover {
+  opacity: 0.85;
+}
+
+.whatsappBtn {
+  width: 100%;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: transparent;
+  color: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 180ms ease;
+}
+
+:global([data-theme="dark"]) .whatsappBtn {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.whatsappBtn:hover {
+  border-color: #000000;
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+:global([data-theme="dark"]) .whatsappBtn:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Réassurance épurée */
+.reassuranceRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+}
+
+:global([data-theme="dark"]) .reassuranceRow {
+  border-top-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.reassuranceItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.reassuranceTitle {
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: 0.02em;
+}
+
+:global([data-theme="dark"]) .reassuranceTitle {
+  color: #ffffff;
+}
+
+.reassuranceSub {
+  font-family: var(--font-sans);
+  font-size: 9.5px;
+  color: #767676;
+}
+
+/* ─── Accordéons rétractables (+ / -) ─── */
+.accordionsSection {
+  display: flex;
+  flex-direction: column;
+}
+
+.accordionItem {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="dark"]) .accordionItem {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+
+.accordionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  background: transparent;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #000000;
+  cursor: pointer;
+  text-align: left;
+}
+
+:global([data-theme="dark"]) .accordionHeader {
+  color: #ffffff;
+}
+
+.accordionIcon {
+  font-size: 14px;
+  font-weight: 300;
+  color: #767676;
+}
+
+.accordionBody {
+  padding-bottom: 14px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #4a3f38;
+}
+
+:global([data-theme="dark"]) .accordionBody {
+  color: #a09890;
+}
+
+/* ─── SECTION BASSE : "DÉCOUVREZ AUSSI" (BEST-SELLERS) ─── */
+.relatedSection {
+  margin-top: clamp(60px, 8vh, 90px);
+  padding-top: clamp(32px, 4vh, 48px);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+:global([data-theme="dark"]) .relatedSection {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.relatedTitle {
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #000000;
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+
+:global([data-theme="dark"]) .relatedTitle {
+  color: #ffffff;
+}
+
+/* ══════════════════════════════════════
+   ADAPTATION RTL (ARABE)
+══════════════════════════════════════ */
+:global([dir="rtl"]) .page {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .breadcrumb {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .infoColumn {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .priceRow {
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+:global([dir="rtl"]) .sizeHeader {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .quantitySection {
+  flex-direction: row;
+}
+
+:global([dir="rtl"]) .reassuranceItem {
+  text-align: right;
+  align-items: flex-start;
+}
+
+:global([dir="rtl"]) .accordionHeader {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .accordionBody {
+  text-align: right;
+}
+
+:global([dir="rtl"]) .relatedTitle {
+  text-align: right;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Fiche Produit (productDetail)
+   Touch targets, CTA full-width, accordéons, galerie
+   ═══════════════════════════════════════════════════ */
+
+/* Boutons de navigation galerie : min 44×44px sur mobile */
+@media (pointer: coarse) {
+  .galleryNavBtn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Vignettes miniatures : zone de tap agrandie */
+  .thumbnailBtn {
+    width: 56px;
+    height: 72px;
+    min-width: 44px;
+  }
+
+  /* Accordéons : hauteur min pour le tap */
+  .accordionHeader {
+    padding: 18px 0;
+    min-height: 52px;
+  }
+
+  /* Boutons quantité */
+  .qtyBtn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+  }
+
+  /* Sélecteur de taille */
+  .sizeSelect {
+    height: 48px;
+  }
+}
+
+/* Layout mobile : stack vertical + pleine largeur */
+@media (max-width: 960px) {
+  .page {
+    padding-top: clamp(72px, 10dvh, 100px);
+  }
+
+  /* Boutons de commande : hauteur généreuse sur mobile */
+  .instagramBtn {
+    height: 52px;
+    font-size: 13px;
+  }
+
+  .whatsappBtn {
+    height: 52px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Colonne info : pleine largeur, sans max-width restrictive */
+  .infoColumn {
+    max-width: 100%;
+  }
+
+  /* Prix plus lisible sur petit écran */
+  .price {
+    font-size: 18px;
+  }
+
+  /* Réassurance : 1 colonne sur très petits */
+  .reassuranceRow {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .reassuranceItem {
+    flex-direction: row;
+    text-align: left;
+    gap: 10px;
+    align-items: center;
+  }
+
+  /* Section min-height avec dvh */
+  .page {
+    min-height: 100dvh;
+  }
+
+  /* Réduction du breadcrumb sur mobile */
+  .breadcrumb {
+    font-size: 10.5px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* CTA pleine largeur sur petit mobile */
+  .quantityRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .instagramBtn {
+    width: 100%;
+  }
+
+  /* Input taille personnalisée */
+  .customSizeInput {
+    height: 44px;
+  }
+
+  /* Réassurance : police lisible */
+  .reassuranceTitle {
+    font-size: 11px;
+  }
+  .reassuranceSub {
+    font-size: 10px;
+  }
+}

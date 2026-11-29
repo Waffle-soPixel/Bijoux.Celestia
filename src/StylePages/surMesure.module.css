@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════
+   STYLEPAGE : Section 4 – Sur-Mesure Argent 925
+   Layout : image gauche / texte droite (split 50/50)
+   ═══════════════════════════════════════════════════ */
+
+.section {
+  width: 100%;
+  padding: clamp(72px, 10vh, 120px) 0;
+  background-color: var(--color-bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+}
+
+/* ─── Layout split : image gauche | texte droite ─── */
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+
+@media (max-width: 860px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+}
+
+/* ─── Colonne image ─── */
+.imageCol {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background-color: var(--color-surface-alt);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* ─── Colonne texte ─── */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.5vh, 28px);
+}
+
+/* Petit label éditorial uppercase */
+.label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  word-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin: 0 0 14px 0;
+}
+
+/* Titre principal */
+.title {
+  font-family: var(--font-sans);
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  word-spacing: 0.02em;
+  line-height: 1.28;
+  color: var(--color-text);
+  margin: 0 0 22px 0;
+}
+
+/* Paragraphes corps */
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bodyText {
+  font-family: var(--font-sans);
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.78;
+  letter-spacing: -0.01em;
+  word-spacing: 0.035em;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.bodyText strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Bouton CTA outline */
+.cta {
+  display: inline-block;
+  width: fit-content;
+  margin-top: 28px;
+  padding: 13px 32px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.05em;
+  word-spacing: 0.06em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.cta:hover {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* ─── Bilingue FR / AR (CSS-only toggle) ─── */
+.contentFr {
+  display: block;
+}
+
+.contentAr {
+  display: none;
+}
+
+:global([dir="rtl"]) .contentFr {
+  display: none;
+}
+
+:global([dir="rtl"]) .contentAr {
+  display: block;
+}
+
+:global([dir="rtl"]) .textCol {
+  text-align: right;
+  align-items: flex-start;
+}
+
+:global([dir="rtl"]) .label {
+  letter-spacing: normal;
+  word-spacing: 0.05em;
+}
+
+:global([dir="rtl"]) .title {
+  letter-spacing: normal;
+  word-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+:global([dir="rtl"]) .bodyText {
+  letter-spacing: normal;
+  word-spacing: 0.05em;
+  line-height: 1.88;
+}
+
+:global([dir="rtl"]) .cta {
+  letter-spacing: normal;
+  word-spacing: 0.06em;
+}
+
+

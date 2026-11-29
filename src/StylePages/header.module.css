@@ -1,0 +1,475 @@
+/* ═══════════════════════════════════════════════════
+   STYLEPAGE : Header & Navigation
+   Barre de navigation sticky + Menu mobile (drawer)
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Barre de navigation principale (100% transparente, zéro fond) ─── */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  width: 100%;
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-bottom: none !important;
+  pointer-events: none;
+  /* Laisse passer les clics au travers du vide */
+}
+
+.headerScrolled {
+  background: transparent !important;
+  background-color: transparent !important;
+  backdrop-filter: none !important;
+  border: none !important;
+  border-bottom: none !important;
+}
+
+.container {
+  width: 100%;
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 3.5vw, 56px);
+  height: var(--nav-h);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: clamp(24px, 3vw, 56px);
+  pointer-events: auto;
+  /* Réactive les clics sur les boutons et liens */
+}
+
+/* ─── Colonnes de la grille ─── */
+.colLeft {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.colCenter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 clamp(16px, 2vw, 32px);
+  min-width: 180px;
+  position: relative;
+}
+
+.colRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* ─── Navigation Desktop (Regroupée élégamment à gauche comme Aurum) ─── */
+.navDesktop {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+@media (max-width: 1023px) {
+  .navDesktop {
+    display: none !important;
+  }
+
+  .hamburgerBtn {
+    display: flex !important;
+  }
+}
+
+.navLink {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-text);
+  text-decoration: none;
+  position: relative;
+  padding: 6px 0;
+  white-space: nowrap;
+  transition: color var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+.navLink:hover {
+  color: #767676;
+}
+
+/* ─── Logo Celestia ─── */
+.logo {
+  --logo-max-y: 135px;
+  --logo-max-scale: 1.6;
+  font-family: var(--font-logo);
+  font-size: clamp(26px, 2.4vw, 30px);
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: 1;
+  user-select: none;
+  letter-spacing: 0em;
+  display: inline-block;
+  transform: translate3d(0, calc((1 - var(--logo-progress, 1)) * var(--logo-max-y)), 0)
+             scale(calc(1 + (1 - var(--logo-progress, 1)) * var(--logo-max-scale)));
+  transform-origin: center center;
+  will-change: transform;
+  transition: opacity 200ms ease, color 200ms ease;
+}
+
+@media (max-width: 767px) {
+  .logo {
+    --logo-max-y: 80px;
+    --logo-max-scale: 1.0;
+  }
+}
+
+/* ─── Animation Native CSS Scroll-Driven (Fonctionne à 100% même en Slow 4G avant l'hydratation JS) ─── */
+@supports (animation-timeline: scroll()) {
+  .logoHome {
+    animation: dockLogoHome linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 220px;
+  }
+}
+
+@keyframes dockLogoHome {
+  from {
+    transform: translate3d(0, var(--logo-max-y), 0)
+               scale(calc(1 + var(--logo-max-scale)));
+  }
+  to {
+    transform: translate3d(0, 0, 0)
+               scale(1);
+  }
+}
+
+.logoStatic {
+  transform: translate3d(0, 0, 0) scale(1) !important;
+}
+
+.logo:hover {
+  color: #767676;
+}
+
+/* ─── Boutons d'action (droite) ─── */
+/* Switch Langue Segmenté (FR / عربي) */
+.langSwitch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background-color: rgba(0, 0, 0, 0.03);
+  gap: 2px;
+  position: relative;
+  transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+}
+
+:global([data-theme="dark"]) .langSwitch {
+  background-color: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.langOption {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  line-height: 1;
+  user-select: none;
+}
+
+.langOption:not(.langOptionActive):hover {
+  color: var(--color-text);
+}
+
+.langOptionActive {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.flagCircle {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+
+.langOptionActive .flagCircle {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.flagSvg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.iconBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: color var(--duration) var(--ease), opacity var(--duration) var(--ease);
+}
+
+.iconBtn:hover {
+  color: #767676;
+}
+
+.hamburgerBtn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* ─── Menu Mobile (Drawer) ─── */
+.drawerOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+}
+
+.drawerContent {
+  width: 82%;
+  max-width: 340px;
+  height: 100%;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 28px;
+}
+
+.drawerLogo {
+  font-family: var(--font-logo);
+  font-size: 26px;
+  color: var(--color-text);
+  text-decoration: none;
+  line-height: 1.1;
+}
+
+.drawerCloseBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.drawerNav {
+  display: flex;
+  flex-direction: column;
+}
+
+.drawerNavLink {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-sub);
+  display: block;
+}
+
+.drawerSurMesureLink {
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-peche);
+  text-decoration: none;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-border-sub);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.drawerFooter {
+  padding-top: 24px;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.drawerFooterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawerFooterBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: none;
+  cursor: pointer;
+  font-size: var(--text-xs);
+  color: var(--color-text);
+}
+
+.drawerFootnote {
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  letter-spacing: 0.08em;
+}
+
+
+/* ═══════════════════════════════════════════════════
+   MOBILE — Header & Drawer
+   Touch targets ≥44px, safe-area, zones de tap confortables
+   ═══════════════════════════════════════════════════ */
+
+/* ─── Correction overflow horizontal mobile ─── */
+/* Sur mobile la grille 1fr/auto/1fr + langSwitch déborde.
+   On masque le switch langue dans le header mobile :
+   il reste accessible dans le drawer. */
+@media (max-width: 600px) {
+  /* Masquer uniquement le langSwitch du header (colRight),
+     pas celui du drawer (drawerFooter) */
+  .colRight .langSwitch {
+    display: none;
+  }
+
+  /* Grille : plus de column-gap excessif */
+  .container {
+    column-gap: 8px;
+    padding: 0 14px;
+  }
+
+  /* Logo : pas de min-width forcé sur petit écran */
+  .colCenter {
+    min-width: 0;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 400px) {
+  .container {
+    padding: 0 10px;
+    column-gap: 4px;
+  }
+}
+
+/* Touch targets coarse (doigt) */
+@media (pointer: coarse) {
+  .hamburgerBtn,
+  .iconBtn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .drawerCloseBtn {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  .langOption {
+    padding: 10px 12px;
+    min-height: 44px;
+  }
+
+  .drawerNavLink,
+  .drawerSurMesureLink {
+    padding: 20px 0;
+    min-height: 52px;
+  }
+
+  .drawerFooterBtn {
+    padding: 10px 16px;
+    min-height: 44px;
+  }
+}
+
+/* Safe-area notch (iPhone, Android notched) */
+@media (max-width: 1023px) {
+  .drawerContent {
+    padding-top:    max(28px, calc(28px + var(--safe-top,    0px)));
+    padding-bottom: max(28px, calc(28px + var(--safe-bottom, 0px)));
+    padding-left:   max(24px, calc(24px + var(--safe-left,   0px)));
+  }
+}
+
+/* Logo plus petit sur très petits écrans (<360px) */
+@media (max-width: 360px) {
+  .logo {
+    font-size: 20px;
+  }
+  .drawerLogo {
+    font-size: 22px;
+  }
+}
+
+/* colRight : réduire le gap sur mobile */
+@media (max-width: 767px) {
+  .colRight {
+    gap: 4px;
+  }
+}
