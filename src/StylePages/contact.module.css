@@ -677,12 +677,9 @@
 
 /* Inputs & textarea : hauteur confortable sur mobile */
 @media (pointer: coarse) {
-  /* Ciblage large pour tous les inputs dans le formulaire */
-  input[type="text"],
-  input[type="email"],
-  input[type="tel"],
-  textarea,
-  select {
+  .inputField,
+  .selectField,
+  .textareaField {
     min-height: 48px;
   }
 }

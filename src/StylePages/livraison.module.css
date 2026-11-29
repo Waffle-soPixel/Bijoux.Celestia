@@ -621,17 +621,16 @@
   }
 
   /* Tableau des wilayas : conteneur scrollable sur mobile */
-  table {
+  .tableContainer {
     display: block;
     width: 100%;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    border-collapse: collapse;
   }
 
   /* Réduire padding des cellules sur mobile */
-  td,
-  th {
+  .wilayaTable td,
+  .wilayaTable th {
     padding: 8px 10px;
     font-size: 12px;
     white-space: nowrap;

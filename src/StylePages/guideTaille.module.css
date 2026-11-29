@@ -720,15 +720,15 @@
   }
 
   /* Tableau de tailles de bagues : wrapper scrollable */
-  table {
+  .tableContainer {
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
-    border-collapse: collapse;
     width: 100%;
   }
 
-  td, th {
+  .sizeTable td,
+  .sizeTable th {
     padding: 8px 12px;
     font-size: 12.5px;
     white-space: nowrap;
@@ -746,7 +746,8 @@
 }
 
 @media (max-width: 480px) {
-  td, th {
+  .sizeTable td,
+  .sizeTable th {
     padding: 7px 10px;
     font-size: 12px;
   }

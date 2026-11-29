@@ -522,9 +522,8 @@
 
 /* Touch targets pour le CTA sur mesure */
 @media (pointer: coarse) {
-  /* Boutons/liens CTA sur la page sur mesure */
-  a[href*="whatsapp"],
-  a[href*="instagram"] {
+  .ctaPrimary,
+  .ctaSecondary {
     min-height: 52px;
   }
 }
