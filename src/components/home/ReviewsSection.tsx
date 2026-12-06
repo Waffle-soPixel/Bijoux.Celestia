@@ -67,6 +67,17 @@ export default function ReviewsSection() {
               </div>
             </article>
           </div>
+
+          <div className={styles.reelCtaRow}>
+            <a
+              href="https://www.instagram.com/reel/DcZH7DxN7uf/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.reelLink}
+            >
+              <span>On parle de Bijoux Celestia · Voir la vidéo sur Instagram ↗</span>
+            </a>
+          </div>
         </div>
 
         {/* ── Version Arabe ── */}
@@ -124,6 +135,17 @@ export default function ReviewsSection() {
                 <p className={styles.reviewDate}>3 سبتمبر 2026</p>
               </div>
             </article>
+          </div>
+
+          <div className={styles.reelCtaRow}>
+            <a
+              href="https://www.instagram.com/reel/DcZH7DxN7uf/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.reelLink}
+            >
+              <span>يتحدثون عن مجوهرات سيليستيا · شاهد الفيديو على إنستغرام ↗</span>
+            </a>
           </div>
         </div>
 

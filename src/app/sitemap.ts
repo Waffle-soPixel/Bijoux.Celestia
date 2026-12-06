@@ -11,7 +11,6 @@ const staticRoutes = [
   { path: "/guide-taille", priority: 0.6, freq: "monthly" as const },
   { path: "/livraison", priority: 0.6, freq: "monthly" as const },
   { path: "/contact", priority: 0.6, freq: "monthly" as const },
-  { path: "/blog", priority: 0.4, freq: "monthly" as const },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

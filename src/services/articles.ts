@@ -51,7 +51,7 @@ const FALLBACK_COLLECTIONS: CollectionItem[] = [
     nom: "Collection Bagues",
     slug: "bagues",
     description: "Bagues artisanales en argent 925 et moissanite",
-    image: "/bague-argent-925-moissanite-celestia.jfif",
+    image: "/bague-argent-925-moissanite-celestia.webp",
     is_active: true,
     ordre: 1,
   },
@@ -60,7 +60,7 @@ const FALLBACK_COLLECTIONS: CollectionItem[] = [
     nom: "Collection Colliers",
     slug: "colliers",
     description: "Colliers célestes et pendentifs d'exception",
-    image: "/bague-argent-925-moissanite-celestia.jfif",
+    image: "/bague-argent-925-moissanite-celestia.webp",
     is_active: true,
     ordre: 2,
   },
@@ -69,7 +69,7 @@ const FALLBACK_COLLECTIONS: CollectionItem[] = [
     nom: "Sur-Mesure Céleste",
     slug: "sur-mesure",
     description: "Créations uniques façonnées dans notre atelier",
-    image: "/bague-argent-925-moissanite-celestia.jfif",
+    image: "/bague-argent-925-moissanite-celestia.webp",
     is_active: true,
     ordre: 3,
   },
@@ -87,7 +87,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     en_promo: false,
     stock: 5,
     ventes_total: 42,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
   {
     id: 2,
@@ -100,7 +100,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     prix_promo: 19800,
     stock: 3,
     ventes_total: 38,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
   {
     id: 3,
@@ -112,7 +112,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     en_promo: false,
     stock: 7,
     ventes_total: 31,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
   {
     id: 4,
@@ -124,7 +124,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     en_promo: false,
     stock: 4,
     ventes_total: 27,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
   {
     id: 5,
@@ -136,7 +136,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     en_promo: false,
     stock: 2,
     ventes_total: 24,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
   {
     id: 6,
@@ -148,7 +148,7 @@ const FALLBACK_BESTSELLERS: Article[] = [
     en_promo: false,
     stock: 6,
     ventes_total: 21,
-    images: ["/bague-argent-925-moissanite-celestia.jfif"],
+    images: ["/bague-argent-925-moissanite-celestia.webp"],
   },
 ];
 
@@ -186,7 +186,7 @@ export async function getArticlesCatalog(
 
     const queryString = params.toString() ? `?${params.toString()}` : "";
     const res = await fetch(`${API_URL}/articles${queryString}`, {
-      next: { revalidate: 60, tags: ["articles"] },
+      next: { revalidate: 1800, tags: ["articles"] },
     });
 
     if (!res.ok) {
@@ -239,7 +239,7 @@ export async function getBestSellers(limit: number = 8): Promise<Article[]> {
   if (!API_URL) return FALLBACK_BESTSELLERS.slice(0, limit);
   try {
     const res = await fetch(`${API_URL}/articles/bestsellers?limit=${limit}`, {
-      next: { revalidate: 60, tags: ["articles", "bestsellers"] },
+      next: { revalidate: 1800, tags: ["articles", "bestsellers"] },
     });
 
     if (!res.ok) {
@@ -265,7 +265,7 @@ export async function getArticleById(id: number): Promise<Article | null> {
   }
   try {
     const res = await fetch(`${API_URL}/articles/${id}`, {
-      next: { revalidate: 60, tags: ["articles"] },
+      next: { revalidate: 1800, tags: ["articles"] },
     });
 
     if (!res.ok) {
@@ -285,7 +285,7 @@ export async function getCollections(limit: number = 3): Promise<CollectionItem[
   if (!API_URL) return FALLBACK_COLLECTIONS.slice(0, limit);
   try {
     const res = await fetch(`${API_URL}/collections?active_only=true`, {
-      next: { revalidate: 60, tags: ["collections"] },
+      next: { revalidate: 1800, tags: ["collections"] },
     });
 
     if (!res.ok) {

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Blog — Celestia Bijoux Algérie",
+  title: "Blog — Bijoux Celestia Algérie",
   description:
-    "Conseils, inspirations et actualités autour des bijoux en argent 925 et moissanite. Articles par Celestia Bijoux, Algérie.",
+    "Conseils, inspirations et actualités autour des bijoux en argent 925 et moissanite. Articles par Bijoux Celestia, Algérie.",
   alternates: { canonical: "/blog" },
 };
 

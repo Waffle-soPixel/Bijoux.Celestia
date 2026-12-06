@@ -1,6 +1,21 @@
 import type { NextConfig } from "next";
+import os from "node:os";
+
+function getLocalDevOrigins(): string[] {
+  const origins = new Set<string>(["localhost", "127.0.0.1"]);
+  const nets = os.networkInterfaces();
+  for (const entries of Object.values(nets)) {
+    for (const net of entries ?? []) {
+      if (net.family === "IPv4" && !net.internal) {
+        origins.add(net.address);
+      }
+    }
+  }
+  return Array.from(origins);
+}
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: getLocalDevOrigins(),
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [

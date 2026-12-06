@@ -27,7 +27,7 @@ export async function generateMetadata({
 
   if (!article) {
     return {
-      title: "Création Haute Joaillerie | Celestia Bijoux Algérie",
+      title: "Création Haute Joaillerie | Bijoux Celestia Algérie",
       description: "Bijou artisanal en argent 925 et moissanite d'exception.",
     };
   }
@@ -42,7 +42,7 @@ export async function generateMetadata({
       ? getPublicStorageUrl(article.images[0])
       : article.image
       ? getPublicStorageUrl(article.image)
-      : `${siteUrl}/bague-argent-925-moissanite-celestia.jfif`;
+      : `${siteUrl}/bague-argent-925-moissanite-celestia.webp`;
 
   return {
     title,
@@ -88,7 +88,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   }
 
   if (rawImages.length === 0) {
-    rawImages.push("/bague-argent-925-moissanite-celestia.jfif");
+    rawImages.push("/bague-argent-925-moissanite-celestia.webp");
   }
 
   const isPromo = article.en_promo && article.prix_promo;
@@ -110,7 +110,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     description: article.description || `${article.nom} en argent 925 rhodié et pierres fines.`,
     brand: {
       "@type": "Brand",
-      name: "Celestia Bijoux",
+      name: "Bijoux Celestia",
     },
     offers: {
       "@type": "Offer",
@@ -228,7 +228,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     ? getPublicStorageUrl(item.images[0])
                     : item.image
                     ? getPublicStorageUrl(item.image)
-                    : "/bague-argent-925-moissanite-celestia.jfif";
+                    : "/bague-argent-925-moissanite-celestia.webp";
 
                 return (
                   <Link
@@ -245,21 +245,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                         className={collectionStyles.image}
                       />
 
-                      {/* Icône favoris épurée */}
-                      <span className={collectionStyles.wishlistIcon} aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                        </svg>
-                      </span>
-
                       {/* Dégradé léger */}
                       <div className={collectionStyles.cardOverlay} />
 
                       {/* Infos bijou par-dessus en bas */}
                       <div className={collectionStyles.info}>
-                        <span className={collectionStyles.categoryTag}>
-                          {item.matiere_detail || "Argent 925"}
-                        </span>
+                        {itemPromo && (
+                          <span className={collectionStyles.categoryTag}>Offre</span>
+                        )}
                         <h3 className={collectionStyles.name}>{item.nom}</h3>
                         <div className={collectionStyles.priceRow}>
                           <span className={collectionStyles.price}>

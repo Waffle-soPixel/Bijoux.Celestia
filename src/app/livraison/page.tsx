@@ -3,12 +3,12 @@ import React from "react";
 import LivraisonContent from "@/components/livraison/LivraisonContent";
 
 export const metadata: Metadata = {
-  title: "Livraison 58 Wilayas & Paiement à la Réception (Anderson) | Celestia Bijoux",
+  title: "Livraison 58 Wilayas & Paiement à la Réception (Anderson) | Bijoux Celestia",
   description:
     "Livraison sécurisée dans les 58 wilayas d'Algérie avec notre partenaire Anderson Logistique. Paiement main à la main en espèces à la réception. Consultez les tarifs à domicile et bureau.",
   alternates: { canonical: "/livraison" },
   openGraph: {
-    title: "Livraison 58 Wilayas & Paiement en Main Propre — Celestia Bijoux",
+    title: "Livraison 58 Wilayas & Paiement en Main Propre — Bijoux Celestia",
     description:
       "Expédition sécurisée par Anderson Logistique dans les 58 wilayas d'Algérie. Paiement à la livraison sans avance. Tarifs et délais officiels.",
     url: "/livraison",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Livraison 58 Wilayas — Celestia Bijoux Algérie",
+    title: "Livraison 58 Wilayas — Bijoux Celestia Algérie",
     description: "Paiement en main propre à la livraison avec Anderson Logistique.",
     images: ["/ecrin-coffret-bijoux-celestia.webp"],
   },
@@ -36,7 +36,7 @@ export default function LivraisonPage() {
     "@graph": [
       {
         "@type": "WebPage",
-        name: "Livraison 58 Wilayas & Paiement à la Réception — Celestia Bijoux",
+        name: "Livraison 58 Wilayas & Paiement à la Réception — Bijoux Celestia",
         description:
           "Modalités de livraison et grille tarifaire officielle du transporteur Anderson Logistique pour les 58 wilayas d'Algérie.",
       },

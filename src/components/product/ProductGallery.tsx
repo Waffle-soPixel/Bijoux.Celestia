@@ -13,7 +13,7 @@ interface ProductGalleryProps {
 export default function ProductGallery({ images, productName }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const validImages = images.length > 0 ? images : ["/bague-argent-925-moissanite-celestia.jfif"];
+  const validImages = images.length > 0 ? images : ["/bague-argent-925-moissanite-celestia.webp"];
   const currentImage = validImages[activeIndex] || validImages[0];
 
   const handlePrev = () => {

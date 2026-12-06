@@ -3,12 +3,12 @@ import React from "react";
 import SavoirFaireContent from "@/components/savoir-faire/SavoirFaireContent";
 
 export const metadata: Metadata = {
-  title: "Notre Savoir-Faire & Travail d'Atelier | Celestia Bijoux",
+  title: "Notre Savoir-Faire & Travail d'Atelier | Bijoux Celestia",
   description:
     "Découvrez le savoir-faire joaillier Celestia : sélection rigoureuse de moissanite VVS1 certifiée GRA, travail de l'Argent 925 rhodié et confection avec notre atelier partenaire.",
   alternates: { canonical: "/savoir-faire" },
   openGraph: {
-    title: "Notre Savoir-Faire Joaillier — Celestia Bijoux",
+    title: "Notre Savoir-Faire Joaillier — Bijoux Celestia",
     description:
       "Façonnage manuel en argent 925 rhodié, sertissage de moissanite d'exception et créations sur-mesure réalisées avec notre atelier partenaire.",
     url: "/savoir-faire",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
         url: "/atelier-artisan-bijoux-argent-925.webp",
         width: 1200,
         height: 630,
-        alt: "Atelier d'orfèvrerie partenaire Celestia Bijoux",
+        alt: "Atelier d'orfèvrerie partenaire Bijoux Celestia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Notre Savoir-Faire Joaillier — Celestia Bijoux",
+    title: "Notre Savoir-Faire Joaillier — Bijoux Celestia",
     description:
       "L'artisanat joaillier d'exception : argent 925 rhodié et moissanite taillée à la main.",
     images: ["/atelier-artisan-bijoux-argent-925.webp"],
@@ -37,12 +37,12 @@ export default function SavoirFairePage() {
     "@graph": [
       {
         "@type": "AboutPage",
-        name: "Notre Savoir-Faire Joaillier — Celestia Bijoux",
+        name: "Notre Savoir-Faire Joaillier — Bijoux Celestia",
         description:
           "L'artisanat joaillier d'exception : fabrication manuelle en argent 925 massif rhodié et sertissage de moissanite certifiée.",
         publisher: {
           "@type": "JewelryStore",
-          name: "Celestia Bijoux",
+          name: "Bijoux Celestia",
           url: "https://bijouxcelestia.com",
           image: "https://bijouxcelestia.com/atelier-artisan-bijoux-argent-925.webp",
         },

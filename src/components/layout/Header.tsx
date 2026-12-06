@@ -89,7 +89,7 @@ export default function Header() {
             <Link
               ref={logoRef}
               href="/"
-              aria-label="Celestia Bijoux – Accueil"
+              aria-label="Bijoux Celestia – Accueil"
               className={`${styles.logo} ${isHome ? styles.logoHome : styles.logoStatic}`}
               style={
                 {
@@ -216,14 +216,6 @@ export default function Header() {
                     <span>{link.label}</span>
                   </Link>
                 ))}
-
-                <Link
-                  href="/notre-histoire"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={styles.drawerNavLink}
-                >
-                  {t.nav.notreHistoire}
-                </Link>
 
                 <Link
                   href="/contact"

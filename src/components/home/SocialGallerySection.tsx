@@ -10,28 +10,28 @@ export const SOCIAL_NETWORKS = [
   {
     id: "instagram",
     name: "Instagram",
-    handle: "@celestia.bijoux",
+    handle: "@bijoux.celestia",
     url: "https://www.instagram.com/bijoux.celestia/",
     image: "/inspiration-collection-citrine-lumineuse.webp",
   },
   {
     id: "facebook",
     name: "Facebook",
-    handle: "Celestia Bijoux",
+    handle: "Bijoux Celestia",
     url: "https://www.facebook.com/profile.php?id=61585408153084",
     image: "/inspiration-nature-eclat-floral.webp",
   },
   {
     id: "pinterest",
     name: "Pinterest",
-    handle: "Celestia Joaillerie",
+    handle: "Bijoux Celestia",
     url: "https://www.pinterest.com/Bijouxcelestiadz/",
     image: "/ecrin-coffret-bijoux-celestia.webp",
   },
   {
     id: "tiktok",
     name: "TikTok",
-    handle: "@celestia.bijoux",
+    handle: "@bijouxcelestia.dz",
     url: "https://www.tiktok.com/@bijouxcelestia.dz/",
     image: "/inspiration-collection-pierres-fines.webp",
   },
@@ -49,8 +49,8 @@ export default function SocialGallerySection() {
 
         {/* ─── Titre éditorial centré (comme sur l'image) ─── */}
         <div className={styles.header}>
-          <h2 className={styles.title}>SUIVEZ CELESTIA SUR LES RÉSEAUX</h2>
-          <p className={styles.subtitle}>@celestia.bijoux · L’artisanat d’art au quotidien</p>
+          <h2 className={styles.title}>SUIVEZ BIJOUX CELESTIA SUR LES RÉSEAUX</h2>
+          <p className={styles.subtitle}>@bijoux.celestia · L’artisanat d’art au quotidien</p>
         </div>
 
         {/* ─── Grille des 4 cartes visuelles arrondies ─── */}

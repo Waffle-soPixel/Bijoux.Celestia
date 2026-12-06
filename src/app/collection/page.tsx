@@ -34,7 +34,7 @@ export async function generateMetadata({
     );
     const title = col
       ? `${col.nom} — Bijoux Argent 925 | Celestia`
-      : `Collection ${slug} | Celestia Bijoux`;
+      : `Collection ${slug} | Bijoux Celestia`;
     const description =
       col?.description ??
       `Découvrez la ${slug} Celestia : bijoux artisanaux en argent 925 et moissanite. Livraison 58 wilayas.`;
@@ -55,7 +55,7 @@ export async function generateMetadata({
 
   if (categorie) {
     const label = categorie.replace(/_/g, " ");
-    const title = `Nos ${label}s en Argent 925 | Celestia Bijoux`;
+    const title = `Nos ${label}s en Argent 925 | Bijoux Celestia`;
     const description = `Collection de ${label}s artisanaux en argent 925 et moissanite. Haute joaillerie Celestia — livraison 58 wilayas d'Algérie.`;
     return {
       title,
@@ -72,7 +72,7 @@ export async function generateMetadata({
       "Explorez l'intégralité des bijoux Celestia : bagues, colliers, bracelets et pendentifs en argent 925 sertis de moissanite et pierres fines. Livraison 58 wilayas.",
     alternates: { canonical: "/collection" },
     openGraph: {
-      title: "Toutes nos Créations | Celestia Bijoux Algérie",
+      title: "Toutes nos Créations | Bijoux Celestia Algérie",
       description:
         "Bagues, colliers, bracelets en argent 925 et moissanite. Livraison 58 wilayas.",
       url: `${siteUrl}/collection`,
@@ -214,7 +214,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
       return getPublicStorageUrl(article.images[0]);
     }
     if (article.image) return getPublicStorageUrl(article.image);
-    return "/bague-argent-925-moissanite-celestia.jfif";
+    return "/bague-argent-925-moissanite-celestia.webp";
   };
 
   // Image de bannière 100% largeur en fonction de la collection ou catégorie active
@@ -261,9 +261,6 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
             {filteredArticles.map((article, index) => {
               const isPromo = article.en_promo && article.prix_promo;
               const displayPrice = isPromo ? article.prix_promo! : article.prix_vente;
-              const tagText = isPromo
-                ? "Offre"
-                : article.matiere_detail || "Argent 925";
 
               return (
                 <Link
@@ -282,19 +279,14 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                       priority={index < 2}
                     />
 
-                    {/* Icône favoris épurée en haut à droite (Style Louis Vuitton) */}
-                    <span className={styles.wishlistIcon} aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                      </svg>
-                    </span>
-
                     {/* Dégradé ultra-léger et naturel en bas */}
                     <div className={styles.cardOverlay} />
 
                     {/* Infos bijou par-dessus en bas de la largeur */}
                     <div className={styles.info}>
-                      <span className={styles.categoryTag}>{tagText}</span>
+                      {isPromo && (
+                        <span className={styles.categoryTag}>Offre</span>
+                      )}
                       <h2 className={styles.name}>{article.nom}</h2>
                       <div className={styles.priceRow}>
                         <span className={styles.price}>{formatPrice(displayPrice)}</span>

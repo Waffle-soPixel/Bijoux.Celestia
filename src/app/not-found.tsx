@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Page introuvable — 404 | Celestia Bijoux",
+  title: "Page introuvable — 404 | Bijoux Celestia",
   description: "Cette page n'existe pas ou a été déplacée. Retournez à l'accueil Celestia.",
 };
 

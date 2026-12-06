@@ -8,7 +8,7 @@ import styles from "@/StylePages/home.module.css";
 
 export default function BrandManifesto() {
   return (
-    <section aria-label="Manifesto Celestia Bijoux" className={styles.manifestoSection}>
+    <section aria-label="Manifesto Bijoux Celestia" className={styles.manifestoSection}>
       <div className={styles.manifestoContainer}>
 
         {/* ── Version Française : toujours dans le HTML, indexée par Google ── */}

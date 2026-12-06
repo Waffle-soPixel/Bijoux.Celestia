@@ -155,7 +155,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
       return getPublicStorageUrl(article.images[0]);
     }
     if (article.image) return getPublicStorageUrl(article.image);
-    return "/bague-argent-925-moissanite-celestia.jfif";
+    return "/bague-argent-925-moissanite-celestia.webp";
   };
 
   const handleSelectProduct = (articleId: number) => {

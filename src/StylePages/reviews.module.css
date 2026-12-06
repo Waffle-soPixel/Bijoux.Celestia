@@ -160,3 +160,43 @@
   text-align: right;
 }
 
+/* ─── Lien discret vers le Reel Instagram ─── */
+.reelCtaRow {
+  margin-top: clamp(28px, 4vh, 40px);
+  display: flex;
+  justify-content: center;
+}
+
+.reelLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid rgba(26, 22, 20, 0.18);
+  border-radius: 3px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.reelLink:hover {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border-color: var(--color-text);
+}
+
+:global([data-theme="dark"]) .reelLink {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+:global([data-theme="dark"]) .reelLink:hover {
+  background-color: #ffffff;
+  color: #111111;
+  border-color: #ffffff;
+}
+

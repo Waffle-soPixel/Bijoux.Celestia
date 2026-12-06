@@ -403,7 +403,7 @@ export default function SavoirFaireContent() {
                 <div className={styles.illustrationWrapper}>
                   <Image
                     src="/ecrin-coffret-bijoux-celestia.webp"
-                    alt={isAr ? "علبة وصندوق تقديم مجوهرات سيليستيا" : "Écrin et coffret de présentation Celestia Bijoux"}
+                    alt={isAr ? "علبة وصندوق تقديم مجوهرات سيليستيا" : "Écrin et coffret de présentation Bijoux Celestia"}
                     fill
                     sizes="(max-width: 900px) 100vw, 860px"
                     className={styles.illustrationImg}
@@ -427,7 +427,7 @@ export default function SavoirFaireContent() {
                 <div className={styles.illustrationWrapper}>
                   <Image
                     src="/ecrin-coffret-bijoux-celestia.webp"
-                    alt="Écrin et coffret de présentation Celestia Bijoux"
+                    alt="Écrin et coffret de présentation Bijoux Celestia"
                     fill
                     sizes="(max-width: 900px) 100vw, 860px"
                     className={styles.illustrationImg}

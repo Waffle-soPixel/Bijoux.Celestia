@@ -3,12 +3,12 @@ import React from "react";
 import GuideTailleContent from "@/components/guide-taille/GuideTailleContent";
 
 export const metadata: Metadata = {
-  title: "Guide des Tailles de Bagues & Astuces de Mesure | Celestia Bijoux",
+  title: "Guide des Tailles de Bagues & Astuces de Mesure | Bijoux Celestia",
   description:
     "Comment mesurer votre taille de bague chez vous ? 3 astuces simples sans baguier, tableau officiel de correspondance d'atelier (48 à 62 en mm) et confection sur-mesure à Alger.",
   alternates: { canonical: "/guide-taille" },
   openGraph: {
-    title: "Guide des Tailles de Bagues — Celestia Bijoux",
+    title: "Guide des Tailles de Bagues — Bijoux Celestia",
     description:
       "3 astuces simples pour mesurer votre doigt et trouver votre taille de bague idéale (48 à 62). Façonnage sur-mesure en atelier.",
     url: "/guide-taille",
@@ -18,13 +18,13 @@ export const metadata: Metadata = {
         url: "/celestia-haute-joaillerie-univers-bijoux.webp",
         width: 1200,
         height: 630,
-        alt: "Guide des tailles bague Celestia Bijoux",
+        alt: "Guide des tailles bague Bijoux Celestia",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guide des Tailles de Bagues — Celestia Bijoux",
+    title: "Guide des Tailles de Bagues — Bijoux Celestia",
     description: "Comment mesurer facilement votre tour de doigt pour votre bague Celestia.",
     images: ["/celestia-haute-joaillerie-univers-bijoux.webp"],
   },

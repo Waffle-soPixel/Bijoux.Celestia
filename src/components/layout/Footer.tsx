@@ -146,7 +146,7 @@ export default function Footer() {
 
         {/* ─── Signature Logo Celestia majestueux en bas (sans aucune intersection) ─── */}
         <div className={styles.signatureWrapper}>
-          <Link href="/" aria-label="Celestia Bijoux – Accueil" className={styles.signatureLogo}>
+          <Link href="/" aria-label="Bijoux Celestia – Accueil" className={styles.signatureLogo}>
             Celestia
           </Link>
         </div>

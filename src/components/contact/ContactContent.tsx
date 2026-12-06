@@ -5,11 +5,7 @@ import Link from "next/link";
 import {
   MessageCircle,
   Phone,
-  MapPin,
-  Clock,
   Send,
-  ExternalLink,
-  ShieldCheck,
   CheckCircle2,
 } from "lucide-react";
 import styles from "@/StylePages/contact.module.css";
@@ -317,102 +313,7 @@ export default function ContactContent() {
           </div>
         </section>
 
-        {/* ══════════════════════════════════════════════════════════════════
-            SECTION 2 : Localisation & Présence Institutionnelle
-            ══════════════════════════════════════════════════════════════════ */}
-        <section className={styles.locationSection}>
-          {/* Carte Google Maps */}
-          <div className={styles.mapWrapper}>
-            <iframe
-              title="Localisation Celestia Bijoux Alger Centre"
-              src="https://maps.google.com/maps?q=Alger+Centre,+Alger&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              className={styles.mapIframe}
-              loading="lazy"
-              allowFullScreen
-            />
-            <div className={styles.mapFloatingCard}>
-              <div className={styles.mapCardInfo}>
-                <h4 className={styles.mapBrandName}>Celestia Bijoux</h4>
-                <p className={styles.mapAddressShort}>Q382+HW Alger Centre, Algérie</p>
-              </div>
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=Q382%2BHW+Alger"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.openMapsLink}
-              >
-                <span>{isAr ? "فتح في الخرائط" : "Ouvrir dans Maps"}</span>
-                <ExternalLink size={12} />
-              </a>
-            </div>
-          </div>
-
-          {/* Explications Présence & Marque */}
-          <div className={styles.locationDetails}>
-            <span className={styles.categoryTag}>
-              {isAr ? "حضور علامتنا" : "Notre Présence"}
-            </span>
-            <h2 className={styles.locationTitle}>
-              {isAr ? "المقر في الجزائر الوسطى." : "Situé à Alger Centre."}
-            </h2>
-
-            <div className={styles.locationNoticeBox}>
-              <p className={styles.noticeText}>
-                {isAr ? (
-                  <>
-                    <strong>تنبيه هام :</strong> سيليستيا هي <strong>دار مجوهرات وتجارة إلكترونية</strong>. هذا العنوان يمثل المقر والحضور الإداري لعلامتنا التجارية، <strong>وليس محلاً تجارياً لاستقبال الزوار</strong>. مجوهراتنا تُصاغ بالتعاون المباشر مع ورشة صاغة شركاء وتُشحن مباشرة إلى باب منزلكم في الـ 58 ولاية.
-                  </>
-                ) : (
-                  <>
-                    <strong>Important :</strong> Celestia est une <strong>maison joaillière e-commerce</strong>. Cette adresse
-                    correspond au siège et à l'ancrage institutionnel de notre marque, <strong>et non à un magasin physique recevant du public</strong>.
-                    Nos bijoux sont forgés en collaboration directe avec notre atelier d'orfèvres et expédiés directement chez vous dans les 58 wilayas.
-                  </>
-                )}
-              </p>
-            </div>
-
-            <div className={styles.locationMetaList}>
-              <div className={styles.locationMetaItem}>
-                <MapPin size={18} className={styles.metaIcon} />
-                <div className={styles.metaContent}>
-                  <h4 className={styles.metaTitle}>
-                    {isAr ? "الرمز الجغرافي (Plus Code)" : "Repère géographique (Plus Code)"}
-                  </h4>
-                  <p className={styles.metaDesc}>Q382+HW Alger Centre, Alger, Algérie</p>
-                </div>
-              </div>
-
-              <div className={styles.locationMetaItem}>
-                <Clock size={18} className={styles.metaIcon} />
-                <div className={styles.metaContent}>
-                  <h4 className={styles.metaTitle}>
-                    {isAr ? "مواعيد عمل خدمة العملاء" : "Disponibilité du Support Client"}
-                  </h4>
-                  <p className={styles.metaDesc}>
-                    {isAr
-                      ? "السبت إلى الخميس : 09:00 صباحاً – 07:00 مساءً (واتساب وانستغرام)"
-                      : "Samedi au Jeudi : 09h00 – 19h00 (WhatsApp & Instagram DM)"}
-                  </p>
-                </div>
-              </div>
-
-              <div className={styles.locationMetaItem}>
-                <ShieldCheck size={18} className={styles.metaIcon} />
-                <div className={styles.metaContent}>
-                  <h4 className={styles.metaTitle}>
-                    {isAr ? "الشحن لـ 58 ولاية" : "Expédition 58 Wilayas"}
-                  </h4>
-                  <p className={styles.metaDesc}>
-                    {isAr
-                      ? "توصيل للمنزل أو المكتب مع أندرسون لوجيستيك والدفع يداً بيد."
-                      : "Livraison à domicile ou bureau avec Anderson Logistique & paiement main à main."}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Section Localisation masquée (maison 100 % e-commerce) */}
 
         {/* ══════════════════════════════════════════════════════════════════
             SECTION 3 : Questions Fréquentes (Identique Home)

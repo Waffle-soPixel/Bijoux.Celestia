@@ -10,10 +10,14 @@ import SmoothScroll from "@/components/layout/SmoothScroll";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bijouxcelestia.com";
 
 export const metadata: Metadata = {
-  title: "Celestia — Bijoux Argent 925 & Moissanite · Joaillerie Algérie",
+  title: "Bijoux Celestia — Argent 925 & Moissanite · Joaillerie Algérie",
   description:
-    "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Celestia Bijoux Algérie.",
+    "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Bijoux Celestia Algérie.",
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: "/Favicon.jpg",
+    apple: "/Favicon.jpg",
+  },
   alternates: {
     canonical: "/",
     // Indique à Google les deux langues disponibles sur ce même site
@@ -23,19 +27,19 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Celestia — Bijoux Argent 925 & Moissanite · Joaillerie Algérie",
+    title: "Bijoux Celestia — Argent 925 & Moissanite · Joaillerie Algérie",
     description:
-      "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Celestia Bijoux Algérie.",
+      "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Bijoux Celestia Algérie.",
     url: siteUrl,
-    siteName: "Celestia Bijoux",
+    siteName: "Bijoux Celestia",
     locale: "fr_DZ",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Celestia — Bijoux Argent 925 & Moissanite · Joaillerie Algérie",
+    title: "Bijoux Celestia — Argent 925 & Moissanite · Joaillerie Algérie",
     description:
-      "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Celestia Bijoux Algérie.",
+      "Bagues et colliers artisanaux en argent 925 et pierres fines. Sur-mesure en 2 semaines. Livraison 58 wilayas. Bijoux Celestia Algérie.",
   },
 };
 
@@ -43,8 +47,8 @@ export const metadata: Metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Celestia Bijoux",
-  alternateName: ["Celestia", "سيليستيا مجوهرات"],
+  name: "Bijoux Celestia",
+  alternateName: ["Celestia", "Celestia Bijoux", "سيليستيا مجوهرات"],
   url: siteUrl,
   description:
     "Marque algérienne de haute joaillerie artisanale. Bagues, colliers et créations sur-mesure en argent 925 et moissanite. Livraison dans les 58 wilayas.",
@@ -67,6 +71,9 @@ const jsonLd = {
   ],
   sameAs: [
     "https://www.instagram.com/bijoux.celestia/",
+    "https://www.facebook.com/profile.php?id=61585408153084",
+    "https://www.pinterest.com/Bijouxcelestiadz/",
+    "https://www.tiktok.com/@bijouxcelestia.dz/",
   ],
 };
 

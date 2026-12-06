@@ -39,7 +39,7 @@ export default function HeroSection() {
     <section aria-label="Collection Haute Joaillerie Celestia" className={styles.heroSection}>
       {/* Titre SEO accessible */}
       <h1 className={styles.srOnly}>
-        Celestia Bijoux — Haute Joaillerie Argent 925 & Moissanite en Algérie
+        Bijoux Celestia — Haute Joaillerie Argent 925 & Moissanite en Algérie
       </h1>
 
       {/* Espace d'accueil du logo Hero (qui se déplace au scroll) */}

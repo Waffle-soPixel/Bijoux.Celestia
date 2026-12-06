@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     "Créez votre bijou unique sur-mesure en argent 925 avec Celestia. Choisissez votre modèle, précisez vos préférences — notre atelier partenaire façonne votre pièce et la livre dans les 58 wilayas.",
   alternates: { canonical: "/sur-mesure" },
   openGraph: {
-    title: "Bijoux Sur-Mesure en Argent 925 — Celestia Bijoux Algérie",
+    title: "Bijoux Sur-Mesure en Argent 925 — Bijoux Celestia Algérie",
     description:
       "Votre bijou unique en argent 925 façonné sur commande, livré partout en Algérie. Paiement à la réception.",
     url: "/sur-mesure",
@@ -31,7 +31,7 @@ const jsonLd = {
         "Service de création de bijoux personnalisés sur-mesure en argent 925 certifié. Bagues, colliers, bracelets façonnés par notre atelier partenaire selon vos préférences, livrés dans les 58 wilayas algériennes.",
       provider: {
         "@type": "Organization",
-        name: "Celestia Bijoux",
+        name: "Bijoux Celestia",
         url: "https://bijouxcelestia.com",
       },
       areaServed: { "@type": "Country", name: "Algeria" },
