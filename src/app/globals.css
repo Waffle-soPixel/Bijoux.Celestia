@@ -31,9 +31,9 @@
   --color-inverse-bg:       var(--color-inverse-bg);
   --color-inverse-text:     var(--color-inverse-text);
 
-  --font-serif:             var(--font-serif);
-  --font-sans:              var(--font-sans);
-  --font-logo:              var(--font-logo);
+  --font-serif:             var(--next-font-serif), 'DM Serif Display', Georgia, serif;
+  --font-sans:              var(--next-font-sans), 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-logo:              var(--next-font-logo), 'Signatie', cursive;
 }
 
 /* ═══════════════════════════════════════════════════

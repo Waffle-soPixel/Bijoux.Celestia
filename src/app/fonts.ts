@@ -20,7 +20,7 @@ export const dmSerifDisplay = localFont({
       style: "italic",
     },
   ],
-  variable: "--font-serif",
+  variable: "--next-font-serif",
   display: "swap",
   preload: true,
 });
@@ -36,7 +36,7 @@ export const openSans = localFont({
       style: "italic",
     },
   ],
-  variable: "--font-sans",
+  variable: "--next-font-sans",
   display: "swap",
   preload: true,
 });
@@ -49,7 +49,7 @@ export const signatie = localFont({
       style: "normal",
     },
   ],
-  variable: "--font-logo",
+  variable: "--next-font-logo",
   // 'block' pour le logo : évite absolument d'afficher une police cursive par défaut hideuse avant que le logo ne soit prêt
   display: "block",
   preload: true,

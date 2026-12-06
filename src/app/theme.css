@@ -34,10 +34,10 @@
   --color-inverse-text: #FFFFFF;
 
   /* ─── Typography ─── */
-  /* Priorité absolue aux polices préchargées Next.js définies sur <html> */
-  --font-serif: var(--font-serif, 'DM Serif Display', Georgia, serif);
-  --font-sans: var(--font-sans, 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
-  --font-logo: var(--font-logo, 'Signatie', cursive);
+  /* Priorité absolue aux polices préchargées Next.js définies sur <html> (sans cycle CSS) */
+  --font-serif: var(--next-font-serif), 'DM Serif Display', Georgia, serif;
+  --font-sans: var(--next-font-sans), 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-logo: var(--next-font-logo), 'Signatie', cursive;
 
   /* ─── Scale ─── */
   --text-2xs: 11px;
