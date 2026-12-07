@@ -6,11 +6,13 @@
 // - TTL configurable (par défaut 6 heures)
 // - Fallback mémoire si SSR ou sessionStorage indisponible
 
+import { CACHE_DURATIONS } from "@/config/cache";
+
 type CacheEntry<T> = { data: T; ts: number };
 
 const PREFIX = "celestia_site_cache_";
 const memoryStore = new Map<string, CacheEntry<unknown>>();
-const DEFAULT_TTL_MS = 6 * 60 * 60 * 1000; // 6 heures
+const DEFAULT_TTL_MS = CACHE_DURATIONS.SESSION_TTL_MS; // 6 heures
 
 function isStorageAvailable(): boolean {
   if (typeof window === "undefined") return false;

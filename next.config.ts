@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import os from "node:os";
+import { CACHE_DURATIONS } from "./src/config/cache";
 
 function getLocalDevOrigins(): string[] {
   const origins = new Set<string>(["localhost", "127.0.0.1"]);
@@ -17,6 +18,7 @@ function getLocalDevOrigins(): string[] {
 const nextConfig: NextConfig = {
   allowedDevOrigins: getLocalDevOrigins(),
   images: {
+    minimumCacheTTL: CACHE_DURATIONS.IMAGE_MINIMUM_TTL_SECONDS,
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     remotePatterns: [
       {
@@ -49,7 +51,7 @@ const nextConfig: NextConfig = {
         headers: [
           {
             key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
+            value: `public, max-age=${CACHE_DURATIONS.STATIC_ASSET_MAX_AGE_SECONDS}, immutable`,
           },
         ],
       },

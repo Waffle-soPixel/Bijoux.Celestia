@@ -1,3 +1,5 @@
+import { CACHE_DURATIONS } from "@/config/cache";
+
 export interface PierreItem {
   id: string;
   label: string;
@@ -186,7 +188,7 @@ export async function getArticlesCatalog(
 
     const queryString = params.toString() ? `?${params.toString()}` : "";
     const res = await fetch(`${API_URL}/articles${queryString}`, {
-      next: { revalidate: 1800, tags: ["articles"] },
+      next: { revalidate: CACHE_DURATIONS.ISR_REVALIDATE_SECONDS, tags: ["articles"] },
     });
 
     if (!res.ok) {
@@ -239,7 +241,7 @@ export async function getBestSellers(limit: number = 8): Promise<Article[]> {
   if (!API_URL) return FALLBACK_BESTSELLERS.slice(0, limit);
   try {
     const res = await fetch(`${API_URL}/articles/bestsellers?limit=${limit}`, {
-      next: { revalidate: 1800, tags: ["articles", "bestsellers"] },
+      next: { revalidate: CACHE_DURATIONS.ISR_REVALIDATE_SECONDS, tags: ["articles", "bestsellers"] },
     });
 
     if (!res.ok) {
@@ -265,7 +267,7 @@ export async function getArticleById(id: number): Promise<Article | null> {
   }
   try {
     const res = await fetch(`${API_URL}/articles/${id}`, {
-      next: { revalidate: 1800, tags: ["articles"] },
+      next: { revalidate: CACHE_DURATIONS.ISR_REVALIDATE_SECONDS, tags: ["articles"] },
     });
 
     if (!res.ok) {
@@ -285,7 +287,7 @@ export async function getCollections(limit: number = 3): Promise<CollectionItem[
   if (!API_URL) return FALLBACK_COLLECTIONS.slice(0, limit);
   try {
     const res = await fetch(`${API_URL}/collections?active_only=true`, {
-      next: { revalidate: 1800, tags: ["collections"] },
+      next: { revalidate: CACHE_DURATIONS.ISR_REVALIDATE_SECONDS, tags: ["collections"] },
     });
 
     if (!res.ok) {
