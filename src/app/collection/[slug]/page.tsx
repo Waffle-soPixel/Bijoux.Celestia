@@ -132,12 +132,61 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     },
   };
 
+  // Micro-données JSON-LD BreadcrumbList pour Google
+  const breadcrumbItems = [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Accueil",
+      item: siteUrl,
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Collections",
+      item: `${siteUrl}/collection`,
+    },
+    ...(article.categorie
+      ? [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: categoryLabel,
+            item: `${siteUrl}/collection?categorie=${article.categorie}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: article.nom,
+            item: `${siteUrl}/collection/${canonicalSlug}`,
+          },
+        ]
+      : [
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.nom,
+            item: `${siteUrl}/collection/${canonicalSlug}`,
+          },
+        ]),
+  ];
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: breadcrumbItems,
+  };
+
   return (
     <main className={styles.page}>
       {/* ─── Schema.org Rich Snippet ─── */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
 
       <div className={styles.container}>

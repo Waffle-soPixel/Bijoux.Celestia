@@ -185,7 +185,7 @@ export default function SavoirFaireContent() {
                 </p>
                 <div className={styles.pullQuoteWrapper}>
                   <blockquote className={styles.pullQuoteText}>
-                    « يمنح الروديوم إبداعاتنا بريقاً عاكساً نقياً وثابتاً: فهو يحمي الفضة من التأكسد الطبيعي، يقاوم الخدوش اليومية، ويضمن أماناً تاماً حتى للبشرة الأكثر حساسية. »
+                    « يمنح الروديوم إبداعاتنا بريقاً عاكساً نقياً يدوم طويلاً: فهو يحمي الفضة من التأكسد الطبيعي، يقلل من الخدوش اليومية الطفيفة، ويضمن أماناً تاماً حتى للبشرة الأكثر حساسية. »
                   </blockquote>
                 </div>
               </>
@@ -203,8 +203,8 @@ export default function SavoirFaireContent() {
                 </p>
                 <div className={styles.pullQuoteWrapper}>
                   <blockquote className={styles.pullQuoteText}>
-                    « Le rhodium confère à nos créations cet éclat miroir pur et inaltérable : il protège l'argent contre l'oxydation naturelle,
-                    résiste aux rayures du quotidien et garantit une innocuité totale pour les peaux les plus sensibles. »
+                    « Le rhodium confère à nos créations cet éclat miroir pur et durable : il protège l'argent contre l'oxydation naturelle,
+                    limite les micro-rayures du quotidien et garantit une innocuité totale pour les peaux les plus sensibles. »
                   </blockquote>
                 </div>
               </>
@@ -222,7 +222,7 @@ export default function SavoirFaireContent() {
             {isAr ? (
               <>
                 <p className={styles.sectionBody}>
-                  اكتُشف حجر المويسانيت عام 1893 داخل شظايا نيزك قادم من الفضاء في أريزونا على يد الكيميائي الحائز على جائزة نوبل هنري مويسان. واليوم، يُصاغ هذا الحجر في أعلى درجات النقاء، ليكون حجر الخلود العصري بامتياز: بريق يفوق الألماس وخيار أخلاقي مستدام.
+                  اكتُشف حجر المويسانيت عام 1893 داخل شظايا نيزك قادم من الفضاء في أريزونا على يد الكيميائي الحائز على جائزة نوبل هنري مويسان. واليوم، يُصاغ هذا الحجر في أعلى درجات النقاء، ليكون حجر الخلود العصري بامتياز: بتشتت ضوئي يفوق الألماس وخيار أخلاقي مستدام.
                 </p>
                 <div className={styles.specsGrid}>
                   <div className={styles.specCard}>
@@ -247,7 +247,7 @@ export default function SavoirFaireContent() {
                   </div>
                 </div>
                 <p className={styles.sectionBody}>
-                  كل حجر رئيسي في خواتمنا وقلائدنا يأتي مرفقاً بتقريره الجيولوجي الرسمي GRA، الذي يثبت نقاء لونه (D إلى F فائق البياض) وقَصّته الاحترافية المتعددة الأوجه التي تعكس أدق شعاع ضوء.
+                  كل حجر رئيسي في خواتمنا وقلائدنا من المويسانيت يأتي مرفقاً بشهادة الأصالة GRA، التي توثّق درجة لونه (D إلى F فائق البياض) وقَصّته الاحترافية المتعددة الأوجه التي تعكس أدق شعاع ضوء.
                 </p>
               </>
             ) : (
@@ -255,7 +255,7 @@ export default function SavoirFaireContent() {
                 <p className={styles.sectionBody}>
                   Née des étoiles, la moissanite fut découverte en 1893 dans les fragments d'une météorite en Arizona par le chimiste et prix Nobel Henri Moissan.
                   Aujourd'hui recréée dans des conditions de pureté absolue, elle s'impose comme la pierre d'éternité contemporaine :
-                  plus éclatante que le diamant et rigoureusement éthique.
+                  dotée d'une dispersion optique supérieure à celle du diamant et rigoureusement éthique.
                 </p>
                 <div className={styles.specsGrid}>
                   <div className={styles.specCard}>
@@ -280,8 +280,8 @@ export default function SavoirFaireContent() {
                   </div>
                 </div>
                 <p className={styles.sectionBody}>
-                  Chaque pierre maîtresse de nos solitaires et colliers est accompagnée de son rapport gemmologique GRA officiel,
-                  attestant de sa couleur (D à F incolore) et de sa taille idéale à facettes multiples captant la moindre lumière ambiante.
+                  Chaque pierre maîtresse de nos solitaires et colliers en moissanite est accompagnée de son certificat d'authenticité GRA,
+                  mentionnant sa couleur (D à F incolore) et sa taille idéale à facettes multiples captant la moindre lumière ambiante.
                 </p>
               </>
             )}
