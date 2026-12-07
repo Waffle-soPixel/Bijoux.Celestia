@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getCollections } from "@/services/articles";
+import { getArticles, getArticleSlug, getCollections } from "@/services/articles";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://bijouxcelestia.com";
 
@@ -40,5 +40,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Si l'API est down au build, on continue sans les collections dynamiques
   }
 
-  return [...staticEntries, ...collectionEntries];
+  // Routes dynamiques — une URL par bijou
+  let articleEntries: MetadataRoute.Sitemap = [];
+  try {
+    const articles = await getArticles();
+    articleEntries = articles.map((a) => ({
+      url: `${siteUrl}/collection/${getArticleSlug(a)}`,
+      lastModified: a.updated_at ? new Date(a.updated_at) : now,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    }));
+  } catch {
+    // Si l'API est down au build, on continue sans les articles dynamiques
+  }
+
+  return [...staticEntries, ...collectionEntries, ...articleEntries];
 }

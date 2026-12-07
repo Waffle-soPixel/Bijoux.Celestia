@@ -224,6 +224,19 @@ export async function getArticlesCatalog(
 }
 
 /**
+ * Génère un slug lisible SEO pour une fiche produit : "{id}-{nom-slugifie}" (ex: "22-aurelia").
+ */
+export function getArticleSlug(article: { id: number; nom?: string | null }): string {
+  const base = (article.nom || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return base ? `${article.id}-${base}` : String(article.id);
+}
+
+/**
  * Récupère tous les articles avec filtres optionnels (extrait le tableau d'articles)
  */
 export async function getArticles(options?: GetArticlesOptions): Promise<Article[]> {

@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "@/StylePages/collection.module.css";
-import { getArticlesCatalog, getCollections, Article, CollectionItem } from "@/services/articles";
+import { getArticlesCatalog, getArticleSlug, getCollections, Article, CollectionItem } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import CollectionFilters from "@/components/collection/CollectionFilters";
 
@@ -265,7 +265,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
               return (
                 <Link
                   key={article.id}
-                  href={`/collection/${article.id}`}
+                  href={`/collection/${getArticleSlug(article)}`}
                   className={styles.card}
                 >
                   {/* Photo pleine surface avec infos par-dessus en bas (Style Louis Vuitton) */}

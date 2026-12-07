@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import styles from "@/StylePages/productDetail.module.css";
 import collectionStyles from "@/StylePages/collection.module.css";
-import { getArticleById, getBestSellers } from "@/services/articles";
+import { getArticleById, getArticleSlug, getBestSellers } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductActions from "@/components/product/ProductActions";
@@ -44,14 +44,16 @@ export async function generateMetadata({
       ? getPublicStorageUrl(article.image)
       : `${siteUrl}/bague-argent-925-moissanite-celestia.webp`;
 
+  const canonicalSlug = getArticleSlug(article);
+
   return {
     title,
     description,
-    alternates: { canonical: `/collection/${slug}` },
+    alternates: { canonical: `/collection/${canonicalSlug}` },
     openGraph: {
       title,
       description,
-      url: `${siteUrl}/collection/${slug}`,
+      url: `${siteUrl}/collection/${canonicalSlug}`,
       type: "website",
       images: [{ url: imageUrl, alt: article.nom }],
     },
@@ -75,6 +77,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   if (!article) {
     notFound();
+  }
+
+  const canonicalSlug = getArticleSlug(article);
+  if (slug !== canonicalSlug) {
+    permanentRedirect(`/collection/${canonicalSlug}`);
   }
 
   // Préparer la liste complète des images
@@ -114,7 +121,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     },
     offers: {
       "@type": "Offer",
-      url: `${siteUrl}/collection/${slug}`,
+      url: `${siteUrl}/collection/${canonicalSlug}`,
       priceCurrency: "DZD",
       price: displayPrice,
       itemCondition: "https://schema.org/NewCondition",
@@ -233,7 +240,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 return (
                   <Link
                     key={item.id}
-                    href={`/collection/${item.id}`}
+                    href={`/collection/${getArticleSlug(item)}`}
                     className={collectionStyles.card}
                   >
                     <div className={collectionStyles.imageWrapper}>

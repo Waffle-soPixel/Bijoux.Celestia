@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import styles from "@/StylePages/searchModal.module.css";
-import { Article } from "@/services/articles";
+import { Article, getArticleSlug } from "@/services/articles";
 import { getCache, setCache } from "@/lib/cache";
 import { getPublicStorageUrl } from "@/lib/supabase";
 
@@ -158,9 +158,9 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     return "/bague-argent-925-moissanite-celestia.webp";
   };
 
-  const handleSelectProduct = (articleId: number) => {
+  const handleSelectProduct = (article: Article) => {
     onClose();
-    router.push(`/collection/${articleId}`);
+    router.push(`/collection/${getArticleSlug(article)}`);
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -271,7 +271,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                     return (
                       <div
                         key={article.id}
-                        onClick={() => handleSelectProduct(article.id)}
+                        onClick={() => handleSelectProduct(article)}
                         className={styles.productCard}
                       >
                         <div className={styles.thumbWrapper}>

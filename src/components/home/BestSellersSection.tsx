@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { Article, CollectionItem } from "@/services/articles";
+import { Article, CollectionItem, getArticleSlug } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import styles from "@/StylePages/bestSellers.module.css";
 
@@ -111,7 +111,7 @@ export default function BestSellersSection({ articles, collections = [] }: BestS
 
                     {/* Bouton "Voir le bijou" — outline pleine largeur */}
                     <Link
-                      href={`/collection/${article.id}`}
+                      href={`/collection/${getArticleSlug(article)}`}
                       className={styles.bsBtn}
                     >
                       {t.bestsellers.viewJewel}
