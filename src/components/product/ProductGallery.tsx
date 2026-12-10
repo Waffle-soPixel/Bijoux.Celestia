@@ -8,9 +8,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 interface ProductGalleryProps {
   images: string[];
   productName: string;
+  imageAlts?: string[];
 }
 
-export default function ProductGallery({ images, productName }: ProductGalleryProps) {
+export default function ProductGallery({ images, productName, imageAlts }: ProductGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   const validImages = images.length > 0 ? images : ["/bague-argent-925-moissanite-celestia.webp"];
@@ -30,7 +31,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
       <div className={styles.mainImageWrapper}>
         <Image
           src={currentImage}
-          alt={`${productName} — Vue ${activeIndex + 1}`}
+          alt={imageAlts?.[activeIndex] || `${productName} — Vue ${activeIndex + 1} | Bijoux Celestia`}
           fill
           priority
           sizes="(max-width: 960px) 100vw, 55vw"
@@ -78,7 +79,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
             >
               <Image
                 src={imgSrc}
-                alt={`${productName} miniature ${idx + 1}`}
+                alt={imageAlts?.[idx] || `${productName} miniature ${idx + 1} | Bijoux Celestia`}
                 fill
                 sizes="72px"
                 className={styles.thumbnailImg}

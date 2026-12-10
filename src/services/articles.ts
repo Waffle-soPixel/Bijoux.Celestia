@@ -223,6 +223,63 @@ export async function getArticlesCatalog(
   }
 }
 
+const CATEGORY_ALT_LABELS: Record<string, string> = {
+  bague: "Bague",
+  collier: "Collier",
+  bracelet: "Bracelet",
+  boucles_oreilles: "Boucles d'oreilles",
+  pendentif: "Pendentif",
+  chevillere: "Chevillère",
+};
+
+const MATIERE_ALT_LABELS: Record<string, string> = {
+  argent: "Argent 925",
+  or_18k: "Or 18k",
+  or_blanc: "Or blanc",
+  or_nordique: "Or nordique",
+  acier_inoxydable: "Acier inoxydable",
+};
+
+/**
+ * Génère un attribut alt SEO structuré pour les images produit :
+ * "{Catégorie} {Nom} — {Matière} & {Pierre} [(Vue N)] | Bijoux Celestia"
+ */
+export function getArticleImageAlt(
+  article: Pick<Article, "nom" | "categorie" | "matiere" | "matiere_detail" | "type_pierres" | "pierres_detail">,
+  viewIndex?: number
+): string {
+  const cleanName = (article.nom || "Création").trim();
+  const catLabel = article.categorie ? CATEGORY_ALT_LABELS[article.categorie] : "";
+
+  const normalizedName = cleanName.toLowerCase();
+  const hasCatPrefix =
+    Boolean(catLabel) &&
+    (normalizedName.startsWith(catLabel.toLowerCase()) ||
+      (article.categorie === "boucles_oreilles" && normalizedName.startsWith("boucle")));
+
+  const titlePart = catLabel && !hasCatPrefix ? `${catLabel} ${cleanName}` : cleanName;
+
+  const matierePart =
+    article.matiere_detail?.trim() ||
+    (article.matiere ? MATIERE_ALT_LABELS[article.matiere] : "") ||
+    "Argent 925";
+
+  let stonePart = "";
+  if (Array.isArray(article.type_pierres) && article.type_pierres.length > 0) {
+    stonePart = article.type_pierres
+      .map((p) => (typeof p === "string" ? p.trim() : p?.label?.trim() || ""))
+      .filter(Boolean)
+      .join(", ");
+  } else if (article.pierres_detail?.trim()) {
+    stonePart = article.pierres_detail.trim();
+  }
+
+  const specsPart = stonePart ? `${matierePart} & ${stonePart}` : matierePart;
+  const viewSuffix = typeof viewIndex === "number" && viewIndex > 0 ? ` (Vue ${viewIndex + 1})` : "";
+
+  return `${titlePart} — ${specsPart}${viewSuffix} | Bijoux Celestia`;
+}
+
 /**
  * Génère un slug lisible SEO pour une fiche produit : "{id}-{nom-slugifie}" (ex: "22-aurelia").
  */

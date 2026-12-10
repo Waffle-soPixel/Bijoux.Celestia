@@ -3,7 +3,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "@/StylePages/collection.module.css";
-import { getArticlesCatalog, getArticleSlug, getCollections, Article, CollectionItem } from "@/services/articles";
+import { getArticlesCatalog, getArticleImageAlt, getArticleSlug, getCollections, Article, CollectionItem } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import CollectionFilters from "@/components/collection/CollectionFilters";
 
@@ -272,7 +272,7 @@ export default async function CollectionPage({ searchParams }: CollectionPagePro
                   <div className={styles.imageWrapper}>
                     <Image
                       src={getImageSrc(article)}
-                      alt={article.nom}
+                      alt={getArticleImageAlt(article, 0)}
                       fill
                       sizes="(max-width: 480px) 50vw, (max-width: 820px) 50vw, (max-width: 1200px) 33vw, 25vw"
                       className={styles.image}

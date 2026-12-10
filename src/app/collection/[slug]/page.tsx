@@ -5,7 +5,7 @@ import Image from "next/image";
 import { notFound, permanentRedirect } from "next/navigation";
 import styles from "@/StylePages/productDetail.module.css";
 import collectionStyles from "@/StylePages/collection.module.css";
-import { getArticleById, getArticleSlug, getBestSellers } from "@/services/articles";
+import { getArticleById, getArticleImageAlt, getArticleSlug, getBestSellers } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductActions from "@/components/product/ProductActions";
@@ -55,7 +55,7 @@ export async function generateMetadata({
       description,
       url: `${siteUrl}/collection/${canonicalSlug}`,
       type: "website",
-      images: [{ url: imageUrl, alt: article.nom }],
+      images: [{ url: imageUrl, alt: getArticleImageAlt(article, 0) }],
     },
     twitter: {
       card: "summary_large_image",
@@ -210,7 +210,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         {/* ─── Grille Principale Fiche Produit ─── */}
         <div className={styles.mainGrid}>
           {/* COLONNE GAUCHE : Galerie Interactive Multi-Photos */}
-          <ProductGallery images={rawImages} productName={article.nom} />
+          <ProductGallery
+            images={rawImages}
+            productName={article.nom}
+            imageAlts={rawImages.map((_, idx) => getArticleImageAlt(article, idx))}
+          />
 
           {/* COLONNE DROITE : Informations, Variantes & Actions */}
           <div className={styles.infoColumn}>
@@ -295,7 +299,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     <div className={collectionStyles.imageWrapper}>
                       <Image
                         src={itemImage}
-                        alt={item.nom}
+                        alt={getArticleImageAlt(item, 0)}
                         fill
                         sizes="(max-width: 480px) 50vw, (max-width: 820px) 50vw, 25vw"
                         className={collectionStyles.image}

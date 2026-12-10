@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { Article, CollectionItem, getArticleSlug } from "@/services/articles";
+import { Article, CollectionItem, getArticleImageAlt, getArticleSlug } from "@/services/articles";
 import { getPublicStorageUrl } from "@/lib/supabase";
 import styles from "@/StylePages/bestSellers.module.css";
 
@@ -88,7 +88,7 @@ export default function BestSellersSection({ articles, collections = [] }: BestS
                   <div className={styles.bsImageWrapper}>
                     <Image
                       src={getImageSrc(article)}
-                      alt={article.nom}
+                      alt={getArticleImageAlt(article, 0)}
                       fill
                       sizes="(max-width: 540px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       className={styles.bsImage}

@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Search, X } from "lucide-react";
 import styles from "@/StylePages/searchModal.module.css";
-import { Article, getArticleSlug } from "@/services/articles";
+import { Article, getArticleImageAlt, getArticleSlug } from "@/services/articles";
 import { getCache, setCache } from "@/lib/cache";
 import { getPublicStorageUrl } from "@/lib/supabase";
 
@@ -277,7 +277,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <div className={styles.thumbWrapper}>
                           <Image
                             src={getImageSrc(article)}
-                            alt={article.nom}
+                            alt={getArticleImageAlt(article, 0)}
                             fill
                             sizes="(max-width: 768px) 45vw, 220px"
                             className={styles.thumbImg}
